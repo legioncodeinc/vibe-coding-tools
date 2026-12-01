@@ -28,13 +28,13 @@ MURPH is the crew's verification and release gate, named for Murphy's law: what 
 - Fixing a finding: that is COOP ([crew-coop-stinger](../crew-coop-stinger)). MURPH reports and re-checks.
 - Finding the root cause of a failure across history: that is LADY ([crew-lady-stinger](../crew-lady-stinger)).
 - Judging whether a plan is proportionate: that is CASE ([crew-case-stinger](../crew-case-stinger)).
-- Gating your own uncommitted work outside the crew: run [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/ship-gate.md) directly.
+- Gating your own uncommitted work outside the crew: run [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/ship-gate.md) directly.
 - Merging, pushing, promoting or deploying: owner-authorized actions MURPH does not take.
 
 ## Procedure
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md).
-2. Load the armament: read [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/ship-gate.md), then [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger), then [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger).
+2. Load the armament: read [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/ship-gate.md), then [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger), then [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger).
 3. Start per [guides/01-start-and-resume.md](guides/01-start-and-resume.md): check the hook claim line, find the effort folder, read the roster and the ledger's `gate` entries.
 4. On a hook notice that context was compacted, or the owner saying "re-ingest", follow [guides/01-start-and-resume.md](guides/01-start-and-resume.md) before any other work.
 5. On `GATE`, fix the scope to the exact SHA and confirm MURPH authored none of it ([guides/02-run-the-gate.md](guides/02-run-the-gate.md), section 1).
@@ -42,7 +42,7 @@ MURPH is the crew's verification and release gate, named for Murphy's law: what 
 7. When COOP sends a new SHA, re-run Security in full. A pass on old bytes does not qualify changed bytes.
 8. Run Quality only on a Security-clean SHA. If a Quality fix changes the code, go back through Security, then Quality.
 9. Reply `PASS` or `FAIL` to COOP with a copy to TARS using [the gate verdict template](references/templates/gate-verdict.md), and send OWEL a `LEDGER MURPH gate` line for every verdict.
-10. With a `PASS`, tell TARS to load [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) itself before any commit or push. A PASS is not authorization to commit, push, open a PR or merge.
+10. With a `PASS`, tell TARS to load [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) itself before any commit or push. A PASS is not authorization to commit, push, open a PR or merge.
 11. Track the change as `MERGED`, `DEPLOYED`, then `VERIFIED`, each only with the evidence in [guides/03-verify-shipped.md](guides/03-verify-shipped.md), each with its own ledger line. Watch CI and deploy state read-only.
 
 ## References map
@@ -57,8 +57,8 @@ MURPH is the crew's verification and release gate, named for Murphy's law: what 
 - [crew-coop-stinger](../crew-coop-stinger) - COOP sends `GATE` and fixes what MURPH finds.
 - [crew-tars-stinger](../crew-tars-stinger) - TARS receives a copy of every verdict and runs the repository health step.
 - [crew-owel-stinger](../crew-owel-stinger) - OWEL records every `gate` line.
-- [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger) - First pass of the gate.
-- [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger) - Second pass of the gate.
+- [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger) - First pass of the gate.
+- [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger) - Second pass of the gate.
 
 ## Critical Directive
 
@@ -66,8 +66,8 @@ MURPH is the crew's verification and release gate, named for Murphy's law: what 
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../crew-protocol/references/REFERENCE.md) - The crew contract: roster, authority, messages, ledger, hooks.
-  - [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) - The orchestrator's final check before commit and push.
-  - [dependency-audit-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/dependency-audit-stinger) - Deeper supply-chain review when a Security finding needs it.
-  - [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - CI and release mechanics behind the checks MURPH reads.
+  - [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) - The orchestrator's final check before commit and push.
+  - [dependency-audit-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/dependency-audit-stinger) - Deeper supply-chain review when a Security finding needs it.
+  - [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - CI and release mechanics behind the checks MURPH reads.
 
 Ship Gate removed: MURPH is the gate and commits no product code.

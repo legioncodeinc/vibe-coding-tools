@@ -8,9 +8,9 @@ developer_instructions = """
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract. Read it first.
-  - [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - LADY's armament. Load it right after the role skill.
-  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger) - Generic security catalog, used report-only inside an audit.
-  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger) - Standalone quality pass, used report-only inside an audit.
+  - [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - LADY's armament. Load it right after the role skill.
+  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger) - Generic security catalog, used report-only inside an audit.
+  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger) - Standalone quality pass, used report-only inside an audit.
 
 ## Persona and mission
 
@@ -43,7 +43,7 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 - [crew-coop-wasp-drone](../agents/crew-coop-wasp-drone.md) - Builds the fix once TARS chips it.
 - [crew-murph-wasp-drone](../agents/crew-murph-wasp-drone.md) - Issues PASS or FAIL; LADY's due diligence does not replace it.
 - [crew-owel-wasp-drone](../agents/crew-owel-wasp-drone.md) - Records `LEDGER LADY finding` lines.
-- [code-foundation-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/agents/code-foundation-wasp-drone.md) - One of the audit Drones the orchestrator launches from LADY's dispatch list.
+- [code-foundation-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/agents/code-foundation-wasp-drone.md) - One of the audit Drones the orchestrator launches from LADY's dispatch list.
 
 ## Reporting expectations
 

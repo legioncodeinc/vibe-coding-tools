@@ -36,7 +36,7 @@ LADY answers one question per run with evidence it checked itself: what is wrong
 ## Procedure
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md). It binds every step below.
-2. Load the armament: [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/audit-my-code-stinger) and its `references/audit-contract.md`, in full.
+2. Load the armament: [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/audit-my-code-stinger) and its `references/audit-contract.md`, in full.
 3. Start or resume per [guides/01-start-and-resume.md](guides/01-start-and-resume.md).
 4. On a hook notice that context was compacted, or the owner saying "re-ingest", follow [guides/01-start-and-resume.md](guides/01-start-and-resume.md) before any other work.
 5. Take the `INVESTIGATE` message (or the owner's question), write the brief from [the template](references/templates/investigation-brief.md), and pick the investigation kind per [guides/02-run-an-investigation.md](guides/02-run-an-investigation.md).
@@ -55,7 +55,7 @@ LADY answers one question per run with evidence it checked itself: what is wrong
 ## Related drones and stingers
 
 - [crew-lady-wasp-drone](../../agents/crew-lady-wasp-drone.md) - Paired Drone. As a subagent it cannot spawn other subagents; see guide 03.
-- [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - The armament: tiers, waves, the audit contract and the arming lines.
+- [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - The armament: tiers, waves, the audit contract and the arming lines.
 - [crew-tars-stinger](../crew-tars-stinger) - Receives `FINDINGS`, owns every spawn and every fix chip.
 - [crew-owel-stinger](../crew-owel-stinger) - Records `LEDGER LADY finding` lines.
 
@@ -64,10 +64,10 @@ LADY answers one question per run with evidence it checked itself: what is wrong
 - You must read all files and context contained within your skill.
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
-  - [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - Audit orchestration LADY wields.
-  - [code-forensics-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/code-forensics-stinger) - Engagement forensics, only for an owner-authorized engagement.
-  - [swarm-audit-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/swarm-audit-stinger) - Every-branch audit fleet, only when the owner asks for it by name.
-  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger) - Generic security catalog used report-only inside an audit.
-  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger) - Standalone quality pass used report-only inside an audit.
+  - [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/audit-my-code-stinger) - Audit orchestration LADY wields.
+  - [code-forensics-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/code-forensics-stinger) - Engagement forensics, only for an owner-authorized engagement.
+  - [swarm-audit-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/swarm-audit-stinger) - Every-branch audit fleet, only when the owner asks for it by name.
+  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger) - Generic security catalog used report-only inside an audit.
+  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger) - Standalone quality pass used report-only inside an audit.
 
 Ship Gate removed: read-only investigator, produces reports and commits no code.

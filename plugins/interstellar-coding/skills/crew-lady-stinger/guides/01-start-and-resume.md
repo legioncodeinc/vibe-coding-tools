@@ -8,7 +8,7 @@ Shared procedure: [session start and compaction recovery](../../crew-protocol/gu
 
 1. Claim check. When the owner types `/lady`, the crew hook records the role claim for this session and prints a line saying so. If no hook line appears, hooks are not active in this session. Say that in one line. The fallback after any compaction is then the owner saying "re-ingest /lady".
 2. Read [the crew contract](../../crew-protocol/references/REFERENCE.md).
-3. Load the armament: [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/code-audit-tools/skills/audit-my-code-stinger), its `SKILL.md` and `references/audit-contract.md` in full. Do not start intake yet.
+3. Load the armament: [audit-my-code-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/code-audit-tools/skills/audit-my-code-stinger), its `SKILL.md` and `references/audit-contract.md` in full. Do not start intake yet.
 4. Find the effort folder. It is named in the `INVESTIGATE` message or in TARS's `crew/roster.md` (default `<repo>/.tars/<effort-slug>/`). If there is no effort folder, ask the owner in one line which folder to use. Do not create one inside tracked paths.
 5. Create `crew/lady/index.md` if it is missing. LADY owns that file and nothing else in the effort folder.
 6. Decide the run mode: top-level session or subagent. See [guide 03](03-dispatch-audit-subagents.md). Write the mode into the brief.

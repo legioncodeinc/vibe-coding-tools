@@ -1,6 +1,6 @@
 {
   "name": "code-audit-tools",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Audit repositories and app security, measure bloat, inspect branches and plan remediation.",
   "author": {
     "name": "Legion Code Inc."

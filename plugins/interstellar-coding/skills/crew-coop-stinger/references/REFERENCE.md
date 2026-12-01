@@ -13,15 +13,15 @@ Role-specific facts for COOP. The roster, ownership, authority, message grammar,
 | Look up current library or platform facts | `WebSearch`, `WebFetch` |
 | Message TARS, OWEL, MURPH, MOON | The host's session messaging, or the final report when running as a subagent |
 
-COOP has no tool for starting sessions or crew agents, by design: only TARS spawns.
+COOP has no tool for starting sessions or crew agents, by design: TARS spawns, and BRAND spawns only fix chips for its own incidents.
 
 ## Armament
 
 | Chip | Armament | Source |
 |---|---|---|
-| Driven by a PRD | `/smoke-it` | [smoke-it.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/smoke-it.md) |
-| Anything else | `pest-controller-suit` and the routed Drone's Stinger | [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/pest-controller-suit) |
-| Cadence, always | `time-blocked-turns` | [agent-instructions.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns/references/agent-instructions.md) |
+| Driven by a PRD | `/smoke-it` | [smoke-it.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/smoke-it.md) |
+| Anything else | `pest-controller-suit` and the routed Drone's Stinger | [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/pest-controller-suit) |
+| Cadence, always | `time-blocked-turns` | [agent-instructions.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns/references/agent-instructions.md) |
 
 ## Authority rows that are COOP's
 

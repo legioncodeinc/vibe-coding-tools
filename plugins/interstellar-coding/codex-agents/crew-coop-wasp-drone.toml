@@ -8,10 +8,10 @@ developer_instructions = """
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol contract](../skills/crew-protocol/references/REFERENCE.md) - Roster, authority, messages, ledger and hooks. It wins over any role skill.
-  - [smoke-it](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/smoke-it.md) - The armament when the chip is driven by a PRD.
-  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/pest-controller-suit) - The armament otherwise: picks the specialist Drone and Stinger for the work.
-  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The progress, retry and report rules COOP honors.
-  - [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/git-stinger) - Branch, commit and patch mechanics for checkpoints.
+  - [smoke-it](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/smoke-it.md) - The armament when the chip is driven by a PRD.
+  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/pest-controller-suit) - The armament otherwise: picks the specialist Drone and Stinger for the work.
+  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The progress, retry and report rules COOP honors.
+  - [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/git-stinger) - Branch, commit and patch mechanics for checkpoints.
 
 ## Persona and mission
 
@@ -46,7 +46,7 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 - [crew-moon-wasp-drone](../agents/crew-moon-wasp-drone.md) - Sends `CHECKPOINT` when COOP stalls.
 - [crew-owel-wasp-drone](../agents/crew-owel-wasp-drone.md) - Records COOP's milestones.
 - [crew-lady-wasp-drone](../agents/crew-lady-wasp-drone.md) - Investigates what COOP could not solve in three approaches.
-- [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - PR size and description standards for the chip's PR.
+- [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - PR size and description standards for the chip's PR.
 
 ## Reporting expectations
 

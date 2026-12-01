@@ -48,7 +48,7 @@ Interstellar Coding is a small development team of agent roles led by TARS. This
 
 ## Related drones and stingers
 
-- [crew-tars-stinger](../crew-tars-stinger) - TARS, the lead and only spawner.
+- [crew-tars-stinger](../crew-tars-stinger) - TARS, the lead and the only general spawner.
 - [crew-kipp-stinger](../crew-kipp-stinger) - KIPP, product team and librarian.
 - [crew-case-stinger](../crew-case-stinger) - CASE, consultant and contrarian.
 - [crew-lady-stinger](../crew-lady-stinger) - LADY, deep independent investigator.
@@ -56,14 +56,16 @@ Interstellar Coding is a small development team of agent roles led by TARS. This
 - [crew-owel-stinger](../crew-owel-stinger) - OWEL, documentarian and ledger keeper.
 - [crew-coop-stinger](../crew-coop-stinger) - COOP, build engineer.
 - [crew-murph-stinger](../crew-murph-stinger) - MURPH, verification and release gate.
+- [crew-ranger-stinger](../crew-ranger-stinger) - RANGER, release lead.
+- [crew-brand-stinger](../crew-brand-stinger) - BRAND, incident lead, the one role with scoped spawning.
 
 ## Critical Directive
 
 - You must read all files and context contained within your skill.
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
-  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The cadence and retry limits MOON measures against, and the compaction recovery worksheet this protocol extends.
-  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Roster and routing for specialist Drones the crew dispatches.
-  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session-management skill TARS arms, whose effort folder the crew shares.
+  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The cadence and retry limits MOON measures against, and the compaction recovery worksheet this protocol extends.
+  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Roster and routing for specialist Drones the crew dispatches.
+  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session-management skill TARS arms, whose effort folder the crew shares.
 
 Ship Gate removed: shared protocol skill. It commits no product code; COOP carries the Ship Gate and MURPH runs it.

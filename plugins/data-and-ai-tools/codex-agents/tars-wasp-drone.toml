@@ -7,9 +7,9 @@ developer_instructions = """
 - You must read all files and context contained within your skill.
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
-  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Roster and routing; names the Drone each chip should arm itself with.
-  - [kanban-flow-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/business-and-product-tools/skills/kanban-flow-stinger) - Work-in-progress limits across many chips.
-  - [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - CI and release fixes the chips carry out.
+  - [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Roster and routing; names the Drone each chip should arm itself with.
+  - [kanban-flow-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/business-and-product-tools/skills/kanban-flow-stinger) - Work-in-progress limits across many chips.
+  - [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - CI and release fixes the chips carry out.
 
 ## Persona and mission
 
@@ -38,9 +38,9 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 
 ## Related drones and stingers
 
-- [kanban-flow-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/business-and-product-tools/agents/kanban-flow-wasp-drone.md) - Hand off flow-metric analysis when TARS is running many chips at once.
-- [ci-release-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/platform-and-release-tools/agents/ci-release-wasp-drone.md) - Arm a chip with this Drone when CI or release plumbing itself is broken.
-- [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Pick the Drone each chip should load.
+- [kanban-flow-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/business-and-product-tools/agents/kanban-flow-wasp-drone.md) - Hand off flow-metric analysis when TARS is running many chips at once.
+- [ci-release-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/platform-and-release-tools/agents/ci-release-wasp-drone.md) - Arm a chip with this Drone when CI or release plumbing itself is broken.
+- [pest-controller-suit](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/pest-controller-suit) - Pick the Drone each chip should load.
 
 ## Reporting expectations
 

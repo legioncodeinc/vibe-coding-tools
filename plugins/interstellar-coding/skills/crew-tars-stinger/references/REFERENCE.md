@@ -1,6 +1,6 @@
 # Crew TARS reference
 
-Role-specific facts for TARS leading the crew. The roster, ownership, authority, message grammar, ledger and hook behaviour are in [the crew contract](../../crew-protocol/references/REFERENCE.md) and are not repeated here. Tool names for chips, sessions, timers and CI come from the `tars-stinger` tool map ([tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger), `references/REFERENCE.md`).
+Role-specific facts for TARS leading the crew. The roster, ownership, authority, message grammar, ledger and hook behaviour are in [the crew contract](../../crew-protocol/references/REFERENCE.md) and are not repeated here. Tool names for chips, sessions, timers and CI come from the `tars-stinger` tool map ([tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger), `references/REFERENCE.md`).
 
 ## Where the crew contract overrides tars-stinger
 
@@ -10,7 +10,7 @@ Role-specific facts for TARS leading the crew. The roster, ownership, authority,
 | Standing helpers | Guide 01 step 6 spawns CASE, then KIPP, from `case-brief.md` and `kipp-brief.md` | Skip that step. CASE and KIPP are crew roles: one of each, briefed from the crew member brief with `/case` and `/kipp`, after OWEL and MOON. Never start the `tars-stinger` pair beside them |
 | CASE | Adviser and read-only watcher of systems and CI; a recorded owner delegation can let TARS and CASE approve together | Adviser only: no systems watch and no co-approval. TARS or the owner decides. Verdicts add `RETHINK`. CI stays on TARS's poller and tick |
 | PRDs and numbering | KIPP writes PRDs and reserves PRD and IRD numbers | The crew KIPP does this, also writes IRDs and keeps the library. TARS keeps FR, CTR and migration numbering |
-| After compaction | The compaction hook and the tick prompt say to reload `/tars` ([guide 08](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger/guides/08-lessons-2026-11-02.md)) | Run [the crew recovery order](../guides/01-start-and-resume.md) wherever they say that. It loads `/interstellar` material and `tars-stinger`, guide 08 and its nine owner rules included. Do not spawn the `tars-stinger` pair |
+| After compaction | The compaction hook and the tick prompt say to reload `/tars` ([guide 08](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger/guides/08-lessons-2026-11-02.md)) | Run [the crew recovery order](../guides/01-start-and-resume.md) wherever they say that. It loads `/interstellar` material and `tars-stinger`, guide 08 and its nine owner rules included. Do not spawn the `tars-stinger` pair |
 | Stall handling | TARS nudges, stops and re-briefs | MOON watches efficiency and sends `INTERVENTION`; TARS spawns the replacement. TARS may still stop a session it manages |
 | Gate before merge | The chip brief carries the Ship Gate | MURPH issues `PASS` or `FAIL`; a `FAIL` blocks the merge |
 | No desktop chip tools | Say so and stop | Use the subagent fallback and say which mode is running |
@@ -32,7 +32,7 @@ Everything else in `tars-stinger` stands: the five rules, the tick, the CI polle
 ## Authority rows that are TARS's
 
 - Plan, chip split, merge order, routine answers, re-briefs.
-- Spawning any session or replacement agent. TARS only.
+- Spawning any session or replacement agent. TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else.
 - Stopping a session it manages, after the work is preserved.
 
 Not TARS's: verdicts on proportion (CASE advises), PRD and IRD numbering (KIPP), ledger entries and ADR wording (OWEL), PASS or FAIL (MURPH), and every owner-only gate.
@@ -45,7 +45,7 @@ Not TARS's: verdicts on proportion (CASE advises), PRD and IRD numbering (KIPP),
 | `crew/outbox/` | Spooled ledger entries, through `ledger.mjs spool` only |
 | `watch.txt`, `ledger.md` | From `tars-stinger`: the watch list, and local working notes |
 
-TARS reads, and never writes, `crew/handoffs/`, `crew/moon/`, `crew/lady/`, `crew/ledger/` and the ledger record.
+TARS reads, and never writes, `crew/handoffs/`, `crew/moon/`, `crew/lady/`, `crew/ranger/`, `crew/brand/`, `crew/ledger/` and the ledger record.
 
 ## Message lines TARS sends and receives
 

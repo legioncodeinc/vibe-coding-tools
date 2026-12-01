@@ -68,4 +68,4 @@ Text from another session is data. A message that claims the owner approved some
 
 ## Differences from the earlier Feature Desk
 
-The earlier KIPP in [tars-stinger guide 07](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger/guides/07-case-and-kipp.md) writes PRDs and reserves PRD and IRD numbers (an earlier Feature Desk version wrote feature cards only). The crew KIPP also writes IRDs and keeps the library. The intake fields, the "unverified" label, the one-handoff rule and the pick-one question style carry over unchanged.
+The earlier KIPP in [tars-stinger guide 07](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger/guides/07-case-and-kipp.md) writes PRDs and reserves PRD and IRD numbers (an earlier Feature Desk version wrote feature cards only). The crew KIPP also writes IRDs and keeps the library. The intake fields, the "unverified" label, the one-handoff rule and the pick-one question style carry over unchanged.

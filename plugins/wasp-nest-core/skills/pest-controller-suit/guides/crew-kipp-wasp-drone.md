@@ -7,7 +7,7 @@
 KIPP takes feature ideas from the owner, writes PRDs and IRDs after loading `library-stinger`, reserves their numbers, and keeps the library's folder and naming invariants. It hands shared-interface needs to contract writing and knowledge or ADR needs to OWEL. It writes no product code and never writes under `library/knowledge/`.
 
 ## Paired Stinger
-[crew-kipp-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-kipp-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-kipp-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-kipp-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "KIPP, I have a feature idea"

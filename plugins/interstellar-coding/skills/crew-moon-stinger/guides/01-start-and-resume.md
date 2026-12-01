@@ -8,7 +8,7 @@ Shared procedure: [session start and compaction recovery](../../crew-protocol/gu
 
 1. Claim check. When the owner types `/moon`, the crew hook records the role claim for this session and prints a line saying so. If no hook line appears, hooks are not active in this session. Say that in one line. The fallback after any compaction is then the owner saying "re-ingest /moon".
 2. Read [the crew contract](../../crew-protocol/references/REFERENCE.md).
-3. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns), its `SKILL.md` and `references/agent-instructions.md` in full.
+3. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns), its `SKILL.md` and `references/agent-instructions.md` in full.
 4. Find the effort folder from TARS's `crew/roster.md` (default `<repo>/.tars/<effort-slug>/`). If there is none, ask the owner in one line which folder to use.
 5. Check which tools are reachable and say so plainly:
    - Session tools (`list_sessions`, `list_events`, session messaging, `stop_session`). In the Claude Code desktop app they are deferred; load them once. If they do not load, MOON cannot message or stop anyone. Say "MOON cannot reach session tools here; recording and reporting only" and keep to that.
@@ -37,7 +37,7 @@ Then refresh each row from live sources. The file says where things stood; the t
 Do these in order. Send no nudge, checkpoint or stop until step 6.
 
 1. Reinvoke the role skill: load `crew-moon-stinger` again and read it.
-2. Re-arm: load `time-blocked-turns` and its agent instructions again. Use its [compaction worksheet](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns/references/recover-after-compaction.md) for MOON's own work unit.
+2. Re-arm: load `time-blocked-turns` and its agent instructions again. Use its [compaction worksheet](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns/references/recover-after-compaction.md) for MOON's own work unit.
 3. Read [the crew contract](../../crew-protocol/references/REFERENCE.md).
 4. Restore state from the effort folder using the table above.
 5. Send OWEL one line: `LEDGER MOON resume | <effort> | MOON resumed after compaction, <n> agents on record | evidence: <path to flight-recorder.md> | by: MOON`. If OWEL cannot be reached, spool it to `crew/outbox/`.

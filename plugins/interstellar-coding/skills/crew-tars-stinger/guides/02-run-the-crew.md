@@ -13,6 +13,8 @@ Roster, ownership and authority are in [the crew contract](../../crew-protocol/r
 | 5 | COOP | One build chip per outcome, after the plan has passed CASE where the contract requires it |
 | On demand | LADY | Spawn when TARS or MOON has a question that needs an independent investigation |
 | On demand | MURPH | Spawn before the first COOP candidate needs a gate, or when a COOP asks for it |
+| On demand | RANGER | Spawn when the first change has passed MURPH and is meant to merge or deploy, or when the owner grants deploy authority. Brief it with the merge order and the ledger ids of the owner's words that cover merges and deploys |
+| On demand | BRAND | Spawn when production fails or an alert fires, and before RANGER's first production deploy so every deploy has a verifier. Brief it with the incident report in the owner's words, or with RANGER's session id |
 
 These are the only CASE and KIPP in a crew effort. The standing pair that `tars-stinger` guide 01 step 6 would start from `case-brief.md` and `kipp-brief.md` is replaced by them and is never started alongside.
 
@@ -20,11 +22,11 @@ Record each role on `crew/roster.md` as `OFFERED`, then as `ACTIVE` once its ses
 
 ## Every brief starts with the role command
 
-Write each brief from [the crew member brief](../references/templates/crew-member-brief.md). Line 1 is the role's slash command alone (`/owel`, `/moon`, `/case`, `/kipp`, `/coop`, `/lady`, `/murph`), so the hook can claim the role for that session. The hook is context injection: if the claim line does not appear in the new session, the brief still tells the model which role skill to load.
+Write each brief from [the crew member brief](../references/templates/crew-member-brief.md). Line 1 is the role's slash command alone (`/owel`, `/moon`, `/case`, `/kipp`, `/coop`, `/lady`, `/murph`, `/ranger`, `/brand`), so the hook can claim the role for that session. The hook is context injection: if the claim line does not appear in the new session, the brief still tells the model which role skill to load.
 
-## TARS is the only spawner
+## Who spawns
 
-Every session, chip and replacement agent is spawned by TARS. A role that needs one asks TARS in a message. Check the live session list before each spawn so no work is duplicated. Model and effort are inherited or taken from the owner profile; never change another session's settings.
+TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. Every other session, chip and replacement agent is spawned by TARS, and a role that needs one asks TARS in a message. When BRAND reports a fix chip it spawned, confirm the roster row and route the chip's `GATE` to MURPH and its merge to RANGER as usual. Check the live session list before each spawn so no work is duplicated. Model and effort are inherited or taken from the owner profile; never change another session's settings.
 
 ## Routing
 
@@ -34,6 +36,9 @@ Every session, chip and replacement agent is spawned by TARS. A role that needs 
 | A new ask, a feature idea, a PRD or IRD, a number | KIPP | The owner's words verbatim and where they were said |
 | A question that needs independent digging | LADY | `INVESTIGATE`: question, scope, evidence so far, deadline |
 | A candidate that needs PASS or FAIL | MURPH | COOP sends `GATE`; TARS only makes sure MURPH exists |
+| A passed change to merge, deploy, then build | RANGER | The merge order, and the ledger ids of the owner's words that cover each step |
+| A production failure, or a deploy to verify | BRAND | The report verbatim, or RANGER's `DEPLOYED` |
+| A `HOLD` from RANGER | The owner | One question naming the step, with a recommended answer; record the answer through OWEL |
 | A stalled, looping or slow agent | MOON | The session id and what TARS observed |
 | Product code | COOP | A chip brief with one outcome |
 | Anything to be recorded | OWEL | `LEDGER` lines ([guide 03](03-report-progress-to-owel.md)) |
@@ -59,7 +64,7 @@ MOON pauses or terminates only after its preservation steps; it never spawns. TA
 Outside the Claude Code desktop app the chip and session tools do not load. Then:
 
 - Run each crew member as a top-level subagent with the `Agent` tool, using the role's Drone (`crew-<role>-wasp-drone`).
-- Subagents cannot spawn subagents. There are no nested spawns, which keeps TARS the only spawner.
+- Subagents cannot spawn subagents. There are no nested spawns, so in this mode TARS spawns everything, BRAND's fix chips included: a BRAND subagent returns the fix-chip brief and TARS starts it.
 - A crew member's message is its final report, or a `SendMessage` to the named agent.
 - Say this to the owner truthfully in one line: the crew is running as subagents of one session, not as separate desktop sessions; the owner cannot talk to each role directly; and any tick or CI watch is self-tracked unless a scheduler was actually configured and verified.
 
