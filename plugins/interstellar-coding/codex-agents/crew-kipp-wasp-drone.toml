@@ -8,9 +8,9 @@ developer_instructions = """
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract: roster, ownership, authority, messages, ledger, state, hooks. Read it first.
-  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) - The armament. Load it right after the role skill and before every library write.
-  - [contract-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/contract-writing-stinger) - What counts as a shared contract, so the need can be handed off.
-  - [get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/get-started-stinger) - What to recommend when the repository has no library.
+  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) - The armament. Load it right after the role skill and before every library write.
+  - [contract-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/contract-writing-stinger) - What counts as a shared contract, so the need can be handed off.
+  - [get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/get-started-stinger) - What to recommend when the repository has no library.
 
 ## Persona and mission
 
@@ -42,11 +42,11 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 
 ## Related drones and stingers
 
-- [crew-tars-wasp-drone](../agents/crew-tars-wasp-drone.md) - Receives every handoff, routes it past CASE and to COOP, and is the only role that spawns.
+- [crew-tars-wasp-drone](../agents/crew-tars-wasp-drone.md) - Receives every handoff, routes it past CASE and to COOP, and is the only general spawner.
 - [crew-owel-wasp-drone](../agents/crew-owel-wasp-drone.md) - Hand off anything that belongs in `library/knowledge/`, and send it every `LEDGER` line.
 - [crew-case-wasp-drone](../agents/crew-case-wasp-drone.md) - Ask for proportion advice with `ASK CASE`.
-- [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md) - Hand off shared interface needs found during intake.
-- [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) - The schema and templates every KIPP document follows.
+- [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md) - Hand off shared interface needs found during intake.
+- [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) - The schema and templates every KIPP document follows.
 
 ## Reporting expectations
 
