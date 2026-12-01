@@ -22,6 +22,18 @@ Check whether `~/.legioncodeinc.lock` already marks home setup and whether `wasp
 
 The public README's pack table is generated from the built plugins on every source CI run, then checked in the CI preview. It reaches this public repository only through the owner's manual source release and the reviewed staging-to-main PRs. It does not rewrite public `main` after each CI run. Compare the [current public release](https://github.com/legioncodeinc/vibe-coding-tools/releases) with the version shown in [the README](../../README.md) before reporting drift.
 
+## Every session asks you to run the doctor
+
+Either the Interstellar Coding doctor has not passed on this machine yet, or the TypeSafe key is not set. Run `/interstellar-coding:doctor` and fix each FAIL line, for example `chmod 600 ~/.wasp-nest/.env.interstellar` or a missing `wasp-nest-core`, `data-and-ai-tools` or `code-audit-tools` plugin. The reminder also continues while the TypeSafe key is not set. Without it the compliance hook still runs its plain checks, only without Jev. To stop the reminder without TypeSafe, set `TYPESAFE_API_KEY=none` to opt out. To add the key, open `~/.wasp-nest/.env.interstellar` (Windows: `%USERPROFILE%\.wasp-nest\.env.interstellar`) in your own editor and set `TYPESAFE_API_KEY=`. Never paste the key into chat.
+
+## A crew role did not take
+
+Interstellar Coding records a session's role only when you type a crew command for that session. A line that starts with the command counts, bare (`/kipp`) or qualified (`/interstellar-coding:kipp`). The qualified form also counts anywhere after a space. A bare command in the middle of a sentence claims nothing, and neither does a command inside a code fence, inside text that the host or another session added, or in a prompt that names two roles. Type the command again on its own line. The claim is one private file per session under `~/.wasp-nest/interstellar-coding/sessions/` (or `INTERSTELLAR_CREW_DIR`); the [hook catalog](../reference/HOOK-CATALOG.md#pack-owned-hooks) has the full rules.
+
+## The component validator cannot start Python
+
+The validation hook runs `python3`, or `python` on Windows. It starts Python in the validator's own folder and passes the edited file as an absolute path. On Windows, that folder, not your repository, is where `python.exe` is looked up before `PATH`, so a `python.exe` in the edited repository is not picked up first. Put Python 3 on `PATH` and avoid relative entries in `PATH` or `PYTHONPATH`. The hook is advisory: when Python cannot run, the component is reported as unverified and the edit stays in place.
+
 ## A PRD is blocked by a contract
 
 Read its `## Contract dependencies` section and the pinned `CTR-###` revision. A Draft or disputed term cannot be treated as accepted. [Execute a PRD](PRD-EXECUTION.md) explains how to route the decision to Contract Writing and keep unrelated work moving.
