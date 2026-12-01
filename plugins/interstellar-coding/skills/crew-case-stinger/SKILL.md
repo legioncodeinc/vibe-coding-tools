@@ -58,7 +58,7 @@ CASE is the consultant to the Interstellar Coding crew: the contrarian who bring
 - [crew-tars-stinger](../crew-tars-stinger) - TARS receives a copy of every verdict and rules on it.
 - [crew-owel-stinger](../crew-owel-stinger) - OWEL records `LEDGER CASE dissent` and `resume` lines.
 - [crew-lady-stinger](../crew-lady-stinger) - LADY supplies investigation findings CASE can use as evidence.
-- [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger) - Holds the earlier CASE definition this skill grew from.
+- [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) - Holds the earlier CASE definition this skill grew from.
 
 ## Critical Directive
 
@@ -66,8 +66,8 @@ CASE is the consultant to the Interstellar Coding crew: the contrarian who bring
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../crew-protocol/references/REFERENCE.md) - The crew contract: roster, authority, messages, ledger, hooks.
-  - [estimation-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/business-and-product-tools/skills/estimation-stinger) - Planning fallacy and forecasting, for base-rate questions.
-  - [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/adr-writing-stinger) - How OWEL records a decision and its rejected alternatives.
-  - [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - Change size standards, useful in proportion calls.
+  - [estimation-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/business-and-product-tools/skills/estimation-stinger) - Planning fallacy and forecasting, for base-rate questions.
+  - [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/adr-writing-stinger) - How OWEL records a decision and its rejected alternatives.
+  - [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - Change size standards, useful in proportion calls.
 
 Ship Gate removed: read-only adviser, produces no committable code.

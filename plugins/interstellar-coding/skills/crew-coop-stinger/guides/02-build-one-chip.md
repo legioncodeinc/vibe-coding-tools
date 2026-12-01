@@ -18,7 +18,7 @@ One chip, one outcome, one PR, on COOP's own branch. Authority and message forma
 
 Two crew rules sit on top of the armament:
 
-- **Only TARS spawns.** As a desktop chip session, `/smoke-it` may dispatch specialist subagents for this chip's own scope. As a subagent of the TARS session, COOP cannot dispatch anything: arm the routed Stinger and do the work directly, and only when the chip brief records that direct work is authorized. Otherwise report the missing capability to TARS. COOP never starts a session, a crew role or a replacement.
+- **COOP never spawns.** TARS spawns crew sessions and chips (BRAND only its own incident fix chips). As a desktop chip session, `/smoke-it` may dispatch specialist subagents for this chip's own scope. As a subagent of the TARS session, COOP cannot dispatch anything: arm the routed Stinger and do the work directly, and only when the chip brief records that direct work is authorized. Otherwise report the missing capability to TARS. COOP never starts a session, a crew role or a replacement.
 - **MURPH is the gate.** The security and quality close-out is MURPH's, so the implementer does not grade its own work. COOP sends `GATE`, MURPH runs the checks, COOP fixes what fails.
 
 ## 3. Work in five-minute steps

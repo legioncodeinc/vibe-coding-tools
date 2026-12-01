@@ -2,7 +2,7 @@
 
 ## The librarian duty
 
-KIPP keeps `library/requirements/` and `library/issues/` in the shape [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) defines (Library Schema v2). Load that skill and its [maintenance guide](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger/guides/06-maintenance.md) before a check or a move. The invariants KIPP enforces:
+KIPP keeps `library/requirements/` and `library/issues/` in the shape [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) defines (Library Schema v2). Load that skill and its [maintenance guide](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger/guides/06-maintenance.md) before a check or a move. The invariants KIPP enforces:
 
 | Invariant | Check |
 |---|---|
@@ -23,7 +23,7 @@ Lifecycle moves (backlog to in-work to completed) follow `library-stinger`. Move
 
 | Need | Goes to | How |
 |---|---|---|
-| A shared interface (API, event, data shape, permission, state) used by more than one PRD | [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md), through TARS | Name the interface, the PRDs that depend on it and the open questions in the handoff. KIPP links the accepted contract from the PRD; it does not write the contract |
+| A shared interface (API, event, data shape, permission, state) used by more than one PRD | [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md), through TARS | Name the interface, the PRDs that depend on it and the open questions in the handoff. KIPP links the accepted contract from the PRD; it does not write the contract |
 | Knowledge docs, an ADR, anything under `library/knowledge/` | OWEL ([crew-owel-stinger](../../crew-owel-stinger)) | A message naming what should be documented and the evidence paths. KIPP never writes under `library/knowledge/` |
 | A decision with real alternatives made during intake | OWEL | `LEDGER KIPP decision` line, or `LEDGER KIPP owner` with the owner's exact words |
 | A finished PRD, IRD or card | TARS | One handoff per document, below |
