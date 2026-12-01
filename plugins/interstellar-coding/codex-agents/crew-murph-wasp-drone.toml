@@ -8,9 +8,9 @@ developer_instructions = """
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract. Read it right after the core skill.
-  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger) - First pass of the gate. Load before Quality, always.
-  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger) - Second pass of the gate, only on a Security-clean candidate.
-  - [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) - The orchestrator's last check; MURPH reminds TARS to load it.
+  - [security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger) - First pass of the gate. Load before Quality, always.
+  - [quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger) - Second pass of the gate, only on a Security-clean candidate.
+  - [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) - The orchestrator's last check; MURPH reminds TARS to load it.
 
 ## Persona and mission
 
@@ -43,7 +43,7 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 - [crew-tars-wasp-drone](../agents/crew-tars-wasp-drone.md) - Receives a copy of every verdict, loads the repository health check, and holds any merge the owner authorized.
 - [crew-owel-wasp-drone](../agents/crew-owel-wasp-drone.md) - Records every gate line.
 - [crew-lady-wasp-drone](../agents/crew-lady-wasp-drone.md) - Hand off through TARS when a failure needs root-cause investigation.
-- [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - Background on the CI and release checks MURPH reads.
+- [ci-release-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/platform-and-release-tools/skills/ci-release-stinger) - Background on the CI and release checks MURPH reads.
 
 ## Reporting expectations
 

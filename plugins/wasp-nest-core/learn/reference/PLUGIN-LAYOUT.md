@@ -13,7 +13,7 @@ For users choosing plugins and maintainers updating source, the approved layout 
 
 ---
 
-Core retains eighteen skills, fourteen agents and nine commands. Its permanent foundation includes Get Started, Library, Knowledge, Quality, Security and GitHub repository health. Across all twenty-two plugins, there are 232 canonical skills, 192 agents and eighty-five source commands. Generated command-wrapper skills are adapters for those commands, not extra source capabilities.
+Core retains eighteen skills, fourteen agents and nine commands. Its permanent foundation includes Get Started, Library, Knowledge, Quality, Security and GitHub repository health. Across all twenty-two plugins, there are 234 canonical skills, 194 agents and eighty-eight source commands. Generated command-wrapper skills are adapters for those commands, not extra source capabilities.
 
 ## Why each capability has one owner
 

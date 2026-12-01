@@ -29,8 +29,8 @@ import { closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, readF
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const ROLES = ["TARS", "KIPP", "CASE", "LADY", "MOON", "OWEL", "COOP", "MURPH", "OWNER"];
-export const TYPES = ["progress", "decision", "ruling", "dissent", "finding", "intervention", "handoff", "gate", "intake", "doc", "owner", "correction", "resume"];
+export const ROLES = ["TARS", "KIPP", "CASE", "LADY", "MOON", "OWEL", "COOP", "MURPH", "RANGER", "BRAND", "OWNER"];
+export const TYPES = ["progress", "decision", "ruling", "dissent", "finding", "intervention", "handoff", "gate", "intake", "doc", "owner", "correction", "resume", "release", "incident"];
 const MAX_TEXT = 2000;
 const MAX_FIELD = 400;
 const LOCK_STALE_MS = 30_000;

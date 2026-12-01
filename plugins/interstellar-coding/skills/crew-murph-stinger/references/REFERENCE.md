@@ -6,10 +6,10 @@ Role-specific facts. The roster, authority table, message grammar, ledger and ho
 
 | Piece | Path | Order |
 |---|---|---|
-| Ship-gate command | [src/commands/ship-gate.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/ship-gate.md) | Read first |
-| `security-stinger` | [src/skills/security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/security-stinger) | First pass, always |
-| `quality-stinger` | [src/skills/quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/quality-stinger) | Second pass, only on a Security-clean SHA |
-| `github-repo-health-stinger` | [src/skills/github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) | Loaded last by the orchestrator (TARS), not by MURPH |
+| Ship-gate command | [src/commands/ship-gate.md](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/ship-gate.md) | Read first |
+| `security-stinger` | [src/skills/security-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/security-stinger) | First pass, always |
+| `quality-stinger` | [src/skills/quality-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/quality-stinger) | Second pass, only on a Security-clean SHA |
+| `github-repo-health-stinger` | [src/skills/github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) | Loaded last by the orchestrator (TARS), not by MURPH |
 
 In an installed plugin the same pieces resolve through Core (`wasp-nest-core`): `/wasp-nest-core:ship-gate` and the Core skills of the same names.
 

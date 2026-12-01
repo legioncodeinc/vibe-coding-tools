@@ -7,7 +7,7 @@
 COOP writes the product code for one chip: one outcome, one branch, one PR. It arms `/smoke-it` for a PRD-driven build or routes through this roster to the specialist Drone the work needs, keeps an attempt log, answers a checkpoint request at once, and sends its candidate to MURPH before calling it ready. It never merges its own PR.
 
 ## Paired Stinger
-[crew-coop-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-coop-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-coop-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-coop-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "COOP, build this chip"

@@ -7,7 +7,7 @@
 LADY investigates independently and in depth: a full code audit, a root cause nobody can find, an incident, or due diligence on a risky change. It arms `audit-my-code-stinger`, summons that tool's sub-skills and Drones at top level, cites evidence for every finding, and never changes the audited code or accepts an author's claim unchecked.
 
 ## Paired Stinger
-[crew-lady-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-lady-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-lady-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-lady-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "have LADY investigate"

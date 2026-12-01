@@ -10,7 +10,7 @@ A long session gets its context compacted. The summary keeps facts and drops rul
 
 | Moment | Hook event | Result |
 |---|---|---|
-| The owner, or a brief, types a crew command such as `/kipp` | `UserPromptSubmit`, `UserPromptExpansion` | The session id is recorded as holding that role. One context line confirms it |
+| The owner, or a brief, types a crew command such as `/kipp` | `UserPromptSubmit`, `UserPromptExpansion` | The session id is recorded as holding that role. One context line confirms it. A line that starts with the command counts, so a brief that puts `/owel` under a Background section claims OWEL; the qualified form (`/interstellar-coding:owel`) also counts anywhere after a space. A bare command mid-sentence, text inside `<system-reminder>` or `<cross-session-message>` blocks or code fences, and a prompt naming two roles claim nothing. |
 | The session starts, resumes or is cleared | `SessionStart` (`startup`, `resume`, `clear`) | If the session holds a role, or was started as a crew Drone, the model is told its role and to load the role skill and armament first |
 | Context was compacted | `SessionStart` (`compact`) | The post-compact resume: reinvoke the role skill, re-arm, read the contract, restore state, tell OWEL, then continue |
 | Just before compaction | `PreCompact` | The summary is asked to keep the role, skill and effort folder |

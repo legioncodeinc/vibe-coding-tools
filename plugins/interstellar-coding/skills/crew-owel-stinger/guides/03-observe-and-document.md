@@ -1,6 +1,6 @@
 # 03. Observe and document (OWEL)
 
-OWEL does not wait to be asked. On each pass it looks at what the crew produced and decided, and writes the documentation that is missing. Load [knowledge-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/knowledge-stinger) before writing a knowledge doc and [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/adr-writing-stinger) before writing an ADR.
+OWEL does not wait to be asked. On each pass it looks at what the crew produced and decided, and writes the documentation that is missing. Load [knowledge-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/knowledge-stinger) before writing a knowledge doc and [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/adr-writing-stinger) before writing an ADR.
 
 ## When a pass runs
 

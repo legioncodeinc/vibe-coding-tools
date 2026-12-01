@@ -18,6 +18,7 @@
 //
 // Events:
 //   UserPromptSubmit / UserPromptExpansion  typed crew command -> write the claim, print one context line.
+//                 The command may start any line, or appear qualified anywhere (see roleFromPrompt).
 //   SessionStart  claimed session, or one started as a crew Drone (agent_type) -> context telling the
 //                 model its role and to load the role skill and armament first. source "compact" is the
 //                 post-compact resume and says so.
@@ -30,9 +31,9 @@
 // Contract: observe and remind. Exit 0 always. Malformed input, an unknown event, an unclaimed session
 // or any internal error prints "{}". The only decision this hook ever returns is the ledger deny.
 import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { crewHome } from "./lib/interstellar-env.mjs";
 
 export const ROLES = {
   tars: { title: "TARS, lead development engineer and orchestrator", command: "interstellar", skill: "crew-tars-stinger", armament: "tars-stinger" },
@@ -43,6 +44,8 @@ export const ROLES = {
   owel: { title: "OWEL, documentarian and ledger keeper", command: "owel", skill: "crew-owel-stinger", armament: "knowledge-stinger (and adr-writing-stinger for decisions)" },
   coop: { title: "COOP, build engineer", command: "coop", skill: "crew-coop-stinger", armament: "/smoke-it for a PRD-driven build, else pest-controller-suit" },
   murph: { title: "MURPH, verification and release gate", command: "murph", skill: "crew-murph-stinger", armament: "/ship-gate (security-stinger, then quality-stinger)" },
+  ranger: { title: "RANGER, release lead", command: "ranger", skill: "crew-ranger-stinger", armament: "git-stinger" },
+  brand: { title: "BRAND, incident lead", command: "brand", skill: "crew-brand-stinger", armament: "its own guides (incident record template)" },
 };
 const COMMAND_TO_ROLE = Object.fromEntries(Object.entries(ROLES).map(([role, r]) => [r.command, role]));
 const PLUGIN = "interstellar-coding";
@@ -91,8 +94,9 @@ function readPayload() {
   } catch { return {}; }
 }
 
+// One crew folder for claims, the doctor marker and compliance state (see lib/interstellar-env.mjs).
 export function crewDir(env = process.env) {
-  return resolve(env.INTERSTELLAR_CREW_DIR || join(homedir(), ".wasp-nest", PLUGIN));
+  return crewHome(env);
 }
 
 export function sessionIdOf(data) {
@@ -130,6 +134,37 @@ export function roleFromCommand(text, allowBare = false) {
   if (!slash && !allowBare) return null;
   if (plugin && plugin !== PLUGIN) return null;
   return Object.hasOwn(COMMAND_TO_ROLE, name) ? COMMAND_TO_ROLE[name] : null;
+}
+
+// How much typed prompt text is searched for a crew command. A start_session brief puts the command
+// after the app's worktree reminder and a Background section, a few thousand characters in.
+export const MAX_PROMPT_SCAN = 20_000;
+// Text the host or another session wrapped around the typed prompt, and quoted code. A crew command
+// inside one of these was not typed for this session, so it never claims a role.
+// An unclosed block runs to the end of the text ($(?![\s\S]) is end of string under the m flag).
+const NOT_TYPED = /<system-reminder>[\s\S]*?(?:<\/system-reminder>|$(?![\s\S]))|<cross-session-message\b[\s\S]*?(?:<\/cross-session-message>|$(?![\s\S]))|^[ \t]*```[\s\S]*?(?:^[ \t]*```|$(?![\s\S]))/gm;
+const QUALIFIED = new RegExp(`(?:^|\\s)/${PLUGIN}:([a-z0-9-]+)(?=[\\s.,;:!?)]|$)`, "g");
+
+// The role a typed prompt asks for, or null. Two forms count:
+//   - a line that starts with the command, bare or qualified: "/owel" on line 10 of a start_session
+//     brief ("<system-reminder>...\n\nBackground ...\n\nTask:\n/owel"), as well as a prompt that is
+//     only "/kipp do x";
+//   - the qualified command anywhere after whitespace: "Hi /interstellar-coding:interstellar TARS".
+//     The desktop app records that as a skill mention, so no UserPromptExpansion fires for it.
+// A bare command mid-sentence ("please run /kipp later") is prose and does not count. A prompt that
+// names two different roles is ambiguous and claims nothing.
+export function roleFromPrompt(text) {
+  if (typeof text !== "string") return null;
+  const typed = text.slice(0, MAX_PROMPT_SCAN).replace(NOT_TYPED, "\n");
+  const roles = new Set();
+  for (const line of typed.split(/\r?\n/)) {
+    const role = roleFromCommand(line);
+    if (role) roles.add(role);
+  }
+  for (const found of typed.matchAll(QUALIFIED)) {
+    if (Object.hasOwn(COMMAND_TO_ROLE, found[1])) roles.add(COMMAND_TO_ROLE[found[1]]);
+  }
+  return roles.size === 1 ? [...roles][0] : null;
 }
 
 // "crew-kipp-wasp-drone" or "interstellar-coding:crew-kipp-wasp-drone" -> "kipp".
@@ -266,7 +301,7 @@ export function handle(event, data, env = process.env) {
     case "UserPromptSubmit":
     case "UserPromptExpansion": {
       const fromExpansion = event === "UserPromptExpansion" && typeof data.command_name === "string";
-      const role = fromExpansion ? roleFromCommand(data.command_name.trim().split(/\s/)[0], true) : roleFromCommand(data.prompt);
+      const role = fromExpansion ? roleFromCommand(data.command_name.trim().split(/\s/)[0], true) : roleFromPrompt(data.prompt);
       if (!role || !sid) return {};
       return writeClaim(sid, role, { cwd: data.cwd }, env) ? context(event, claimContext(role)) : {};
     }

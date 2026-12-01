@@ -1,6 +1,6 @@
 # 02. Run the gate
 
-MURPH exists so that a change is gated by someone other than its author. The procedure is [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/commands/ship-gate.md) with one difference, stated in section 3: MURPH reports findings and never fixes them.
+MURPH exists so that a change is gated by someone other than its author. The procedure is [the ship-gate command](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/commands/ship-gate.md) with one difference, stated in section 3: MURPH reports findings and never fixes them.
 
 ## 1. Accept a GATE
 
@@ -44,7 +44,7 @@ If a Quality fix changes the code, the new candidate goes back through Security 
 
 `PASS` only when Security and Quality are both clean on the same SHA, and that SHA is the final candidate. Send the verdict to COOP with a copy to TARS, and send OWEL the matching `LEDGER MURPH gate` line. Every verdict gets a ledger line, FAIL included.
 
-With a `PASS`, tell TARS in plain words to load [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) itself before anything is committed or pushed. That last check is an orchestrator-level step; MURPH does not run it on TARS's behalf.
+With a `PASS`, tell TARS in plain words to load [github-repo-health-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/github-repo-health-stinger) itself before anything is committed or pushed. That last check is an orchestrator-level step; MURPH does not run it on TARS's behalf.
 
 ## 7. What PASS does not mean
 

@@ -1,7 +1,7 @@
 /<role-command>
 
 <!--
-Line 1 must be the role's slash command alone: /owel, /moon, /case, /kipp, /coop, /lady or /murph.
+Line 1 must be the role's slash command alone: /owel, /moon, /case, /kipp, /coop, /lady, /murph, /ranger or /brand.
 The crew hook reads that line and claims the role for the new session. Delete this comment before sending.
 Fill every field. Write "none" where a field does not apply; do not leave a placeholder.
 -->
@@ -26,7 +26,7 @@ You are <ROLE> on the Interstellar Coding crew for the effort `<effort-slug>`. L
 - **Roster:** <effort folder>/crew/roster.md (read only for you)
 - **Mode:** <separate desktop session | subagent of the TARS session>
 
-Only TARS spawns sessions or agents. If you need one, ask TARS.
+TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. If you need a session or agent, ask TARS.
 
 ## Time and cadence
 

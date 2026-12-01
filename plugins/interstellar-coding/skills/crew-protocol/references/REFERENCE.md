@@ -14,8 +14,10 @@ The contract every Interstellar Coding role follows. Load it when you need the r
 | OWEL | Documentarian and ledger keeper | `crew-owel` | `/owel` | `knowledge-stinger`, plus `adr-writing-stinger` for decisions | `wasp-nest-core` |
 | COOP | Build engineer | `crew-coop` | `/coop` | `/smoke-it` for a PRD-driven build, else `pest-controller-suit` and the routed specialist Drone | `wasp-nest-core` |
 | MURPH | Verification and release gate | `crew-murph` | `/murph` | `/ship-gate`: `security-stinger`, then `quality-stinger` | `wasp-nest-core` |
+| RANGER | Release lead | `crew-ranger` | `/ranger` | `git-stinger` | `wasp-nest-core` |
+| BRAND | Incident lead | `crew-brand` | `/brand` | `crew-brand-stinger` itself (incident record template) | `interstellar-coding` |
 
-A base `crew-x` names the pair `crew-x-stinger` and `crew-x-wasp-drone`. TARS, KIPP, CASE, LADY, MOON and OWEL are the owner's roles (D1). COOP and MURPH were added because the owner's six had nobody who writes product code and nobody who gates a change independently of its author (D1, D6).
+A base `crew-x` names the pair `crew-x-stinger` and `crew-x-wasp-drone`. TARS, KIPP, CASE, LADY, MOON and OWEL are the owner's roles (D1). COOP and MURPH were added because the owner's six had nobody who writes product code and nobody who gates a change independently of its author (D1, D6). RANGER and BRAND were promoted from a one-day trial on the owner's decision: RANGER runs the release queue after a PASS, and BRAND leads incidents and verifies deploys.
 
 The crew's CASE and KIPP replace the standing CASE and KIPP sessions that `tars-stinger` would start. Where this contract and `tars-stinger` differ on a crew matter, this contract wins: the ledger of record is OWEL's (TARS's own `ledger.md` is a working notebook), KIPP reserves PRD and IRD numbers, and outside the desktop app TARS runs the crew as top-level subagents instead of stopping.
 
@@ -33,20 +35,25 @@ The crew's CASE and KIPP replace the standing CASE and KIPP sessions that `tars-
 | OWEL | CTRs, PRDs, PRs, decisions, transcripts, crew messages | `library/knowledge/{private,public}/`, ADRs under `library/knowledge/private/architecture/`, the ledger | Edit or delete a ledger entry, product code, PRDs or IRDs |
 | COOP | Its chip brief, PRD, contracts, code | Product code and tests inside its chip scope, on its own branch | Work outside the brief, merge its own PR, skip MURPH |
 | MURPH | The candidate diff, reports, CI and deploy state | Security and Quality reports in the library locations those skills define | Fix findings itself, approve its own remediation, merge without authority |
+| RANGER | PR and check state, MURPH verdicts, the ledger's owner entries, ADRs, deploy and build records | `crew/ranger/release-queue.md`; merges, deploys and follow-on builds within the owner's recorded authority | Fix code or conflicts, gate, bypass or re-run checks, act on words that do not cover the step, spawn |
+| BRAND | Logs, metrics, deploy status, the running version, code on the failing path | Incident records and verification notes under `crew/brand/`; roster rows for the fix chips it spawns | Fix code, merge, deploy, roll back, touch production data, spawn anything but a fix chip for its own incident |
 
 ## Authority
 
 | Decision | Who |
 |---|---|
 | Plan, chip split, merge order, routine answers, re-briefs | TARS |
-| Spawning any session, crew role or replacement agent | TARS only. Other roles ask TARS |
+| Spawning any session, crew role or replacement agent | TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. Other roles ask TARS |
+| A COOP fix chip for a failure in an incident BRAND leads | BRAND, which adds the roster row and tells TARS in the same turn |
 | Subagents an armament dispatches inside a role's own session (LADY's audit Drones, a COOP's `/smoke-it` specialists) | That role, for its own scope only, reported to TARS. These are not crew spawns |
 | Proportion, alternatives, dissent | CASE advises; TARS or the owner decides |
 | PRD and IRD numbering, feature intake | KIPP |
 | What gets documented, ADR wording, ledger entries | OWEL |
 | Pause or terminate an under-performing agent | MOON, only after the preservation steps in [the handoff guide](../guides/04-pause-terminate-and-handoff.md). TARS may also stop a session it manages |
 | PASS or FAIL on a candidate | MURPH. A FAIL blocks the merge until fixed and re-checked |
-| Money, credentials, production data, new dependencies, destructive actions, promotions, production deploys, pushes, PRs, merges and archiving beyond the task's authorization | Owner only. No role supplies it, and agreement between roles is not approval |
+| Running the release queue: merge, deploy, follow-on builds of MURPH-passed changes | RANGER, each step only within the owner's recorded words; it holds and asks for the rest |
+| Incident lead, severity, `VERIFIED` or `NOT VERIFIED` on a deploy | BRAND. RANGER holds the next deploy to that environment until the verdict lands |
+| Money, credentials, production data, new dependencies, destructive actions, promotions, production deploys, pushes, PRs, merges and archiving beyond the task's authorization | Owner only. No role supplies it, and agreement between roles is not approval. A standing deploy authority the owner grants in their own words, recorded in the ledger with its conditions, lets RANGER deploy within those conditions |
 
 MOON never pauses or terminates TARS, OWEL, a session waiting on an owner permission prompt, or a session the owner is driving. It reports those to the owner in one line instead (D1).
 
@@ -69,6 +76,12 @@ One batched message per session per event. Use the host's session messaging (`Se
 | `INTERVENTION` | MOON to TARS | Who, why, evidence, what was preserved, what the inbound agent needs |
 | `GATE` | COOP to MURPH | Candidate SHA, PRD or brief, what changed |
 | `PASS` or `FAIL` | MURPH to COOP, copy to TARS | Report paths, blocking findings |
+| `GO` | RANGER to the deploy session TARS named | Commit, environment, rollback point, authority entry |
+| `DEPLOYED` | RANGER to BRAND | Environment, deploy id, commit, deploy time, rollback point |
+| `VERIFIED` or `NOT VERIFIED` | BRAND to RANGER, copy to TARS | The deploy, the window judged, evidence, what was not exercised |
+| `INCIDENT` | BRAND to TARS, copy to OWEL | Opened, severity changed or closed, with the record path |
+| `ASK OWEL` | RANGER to OWEL | Whether recorded owner words cover a step |
+| `HOLD` | RANGER to TARS | A held step and one question for the owner |
 
 ### Layouts
 
@@ -83,15 +96,15 @@ INTERVENTION | <effort> | who: <role or chip, id> | action: <PAUSED|TERMINATED> 
 <n>. <VERDICT> - <one sentence; conditions inline>
 ```
 
-Three messages are short blocks, not single lines. Their layouts live with the role that reads them: `ASK CASE` in [the challenge brief](../../crew-case-stinger/references/templates/challenge-brief.md), and `GATE`, `PASS` and `FAIL` in [the gate verdict template](../../crew-murph-stinger/references/templates/gate-verdict.md).
+Three messages are short blocks, not single lines. Their layouts live with the role that reads them: `ASK CASE` in [the challenge brief](../../crew-case-stinger/references/templates/challenge-brief.md), and `GATE`, `PASS` and `FAIL` in [the gate verdict template](../../crew-murph-stinger/references/templates/gate-verdict.md). RANGER's lines are in [its reference](../../crew-ranger-stinger/references/REFERENCE.md) and BRAND's in [its reference](../../crew-brand-stinger/references/REFERENCE.md).
 
 ### LEDGER grammar
 
 ```text
-LEDGER <ROLE> <type> | <effort> | <one-line summary> | evidence: <path, PR, SHA or none> | by: <owner|TARS|CASE|KIPP|LADY|MOON|OWEL|COOP|MURPH>
+LEDGER <ROLE> <type> | <effort> | <one-line summary> | evidence: <path, PR, SHA or none> | by: <owner|TARS|CASE|KIPP|LADY|MOON|OWEL|COOP|MURPH|RANGER|BRAND>
 ```
 
-Types: `progress`, `decision`, `ruling`, `dissent`, `finding`, `intervention`, `handoff`, `gate`, `intake`, `doc`, `owner`, `correction`, `resume`. An `owner` entry quotes the owner's words verbatim, with `by: owner` only when the recorder saw the words or can open the cited source; otherwise it is recorded under the relaying role as relayed and unverified. The script also accepts `OWNER` as a role for entries the owner dictates directly. A `correction` names the entry it corrects (`corrects: L-<n>`).
+Types: `progress`, `decision`, `ruling`, `dissent`, `finding`, `intervention`, `handoff`, `gate`, `intake`, `doc`, `owner`, `correction`, `resume`, `release` (RANGER's merges, deploys, builds and holds), `incident` (BRAND's incident events and deploy verdicts). An `owner` entry quotes the owner's words verbatim, with `by: owner` only when the recorder saw the words or can open the cited source; otherwise it is recorded under the relaying role as relayed and unverified. The script also accepts `OWNER` as a role for entries the owner dictates directly. A `correction` names the entry it corrects (`corrects: L-<n>`).
 
 If OWEL cannot be reached, spool the entry instead of dropping it: `node <crew-protocol>/scripts/ledger.mjs spool --outbox <effort>/crew/outbox ...`. OWEL drains the outbox at start and on every pass. Progress is never lost because a session was busy (D1).
 
@@ -120,6 +133,8 @@ The crew shares TARS's effort folder (see `tars-stinger`, default `<repo>/.tars/
 | `crew/moon/scratch/` | MOON | Throwaway copies for `git apply --check`, removed after each check |
 | `crew/handoffs/` | The paused agent, or MOON | One handoff packet per pause or termination, plus a chip's attempt log and any patch file, never kept in the product branch |
 | `crew/lady/` | LADY | Pointers to investigation run workspaces and reports |
+| `crew/ranger/release-queue.md` | RANGER | The release queue: each change, its step, its authority, holds |
+| `crew/brand/` | BRAND | One incident record per failure (`incident-<slug>-<YYYY-MM-DD>.md`) and deploy verification notes |
 | `crew/kipp/` | KIPP | Intake notes and the number reservation log, before they become library documents |
 | `crew/owel/` | OWEL | The observation log |
 | `crew/ledger/` | OWEL | Fallback ledger only when the repository has no `library/` |
@@ -132,7 +147,7 @@ One script, `hooks/crew-hook.mjs`, bound in `hooks/hooks.json` (D2, D3).
 
 | Event | What it does |
 |---|---|
-| `UserPromptSubmit`, `UserPromptExpansion` | When the typed line is a crew command, records the role claim for this session id |
+| `UserPromptSubmit`, `UserPromptExpansion` | When the prompt asks for a crew command, records the role claim for this session id. A line that starts with the command counts, so a brief that puts `/owel` under a Background section claims OWEL; the qualified form (`/interstellar-coding:owel`) also counts anywhere after a space. A bare command mid-sentence, text inside `<system-reminder>` or `<cross-session-message>` blocks or code fences, and a prompt naming two roles claim nothing. |
 | `SessionStart` (`startup`, `resume`, `clear`) | For a claimed session, or one started as a crew Drone, tells the model its role and to load the role skill and armament before anything else |
 | `SessionStart` (`compact`) | The post-compact resume: tells the model it was compacted and to reinvoke its role skill, re-arm, and restore state before any other work |
 | `PreCompact` | For a claimed session, asks the compaction summary to keep the role, skill and effort folder |

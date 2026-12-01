@@ -33,7 +33,7 @@ KIPP turns what the owner asks for into library documents the crew can build fro
 ## Procedure
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md). It decides every boundary below.
-2. Load the armament: [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger), its README and the guides it points to for PRDs, IRDs and folder invariants. Load it again before every library write.
+2. Load the armament: [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger), its README and the guides it points to for PRDs, IRDs and folder invariants. Load it again before every library write.
 3. Start or resume with [guides/01-start-and-resume.md](guides/01-start-and-resume.md). On a hook notice that context was compacted, or the owner saying "re-ingest", follow that guide before any other work.
 4. Confirm the library exists (`wasp-nest.lock` and `library/`). If not, stop and recommend Get Started.
 5. For each ask, run intake and write the document: [guides/02-intake-and-prds.md](guides/02-intake-and-prds.md). Record the ask verbatim, cite present behaviour by path, reserve the number after checking files, open PRs and branches, and ask the owner short pick-one questions with the recommendation first.
@@ -53,17 +53,17 @@ KIPP turns what the owner asks for into library documents the crew can build fro
 - [crew-tars-stinger](../crew-tars-stinger) - TARS receives every handoff and routes it past CASE and to COOP.
 - [crew-owel-stinger](../crew-owel-stinger) - Owns `library/knowledge/` and the ledger; receives KIPP's `LEDGER` lines and documentation needs.
 - [crew-case-stinger](../crew-case-stinger) - Proportion and dissent. KIPP may send `ASK CASE`; TARS or the owner decides.
-- [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) - The armament: Library Schema v2 paths, PRD and IRD templates.
-- [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md) - Writes shared interface contracts KIPP identifies.
+- [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) - The armament: Library Schema v2 paths, PRD and IRD templates.
+- [contract-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/agents/contract-writing-wasp-drone.md) - Writes shared interface contracts KIPP identifies.
 
 ## Critical Directive
 
 - You must read all files and context contained within your skill.
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
-  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) - Library Schema v2, PRD and IRD authoring, lifecycle moves.
-  - [contract-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/contract-writing-stinger) - What a shared contract is, so KIPP can spot the need and hand it off.
-  - [get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/get-started-stinger) - What to recommend when the repository has no library.
-  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger) - The earlier KIPP Feature Desk definition and TARS's effort folder.
+  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) - Library Schema v2, PRD and IRD authoring, lifecycle moves.
+  - [contract-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/contract-writing-stinger) - What a shared contract is, so KIPP can spot the need and hand it off.
+  - [get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/get-started-stinger) - What to recommend when the repository has no library.
+  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) - The earlier KIPP Feature Desk definition and TARS's effort folder.
 
 Ship Gate removed: KIPP writes library documents only and commits no product code.

@@ -10,8 +10,8 @@ description: "MOON, the Interstellar Coding crew's operating efficiency agent: k
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract. Read it first.
-  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) - MOON's armament. Load it right after the role skill.
-  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session tool map and beacon heartbeat resolution.
+  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - MOON's armament. Load it right after the role skill.
+  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session tool map and beacon heartbeat resolution.
 
 ## Persona and mission
 
@@ -44,7 +44,7 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 - [crew-lady-wasp-drone](../agents/crew-lady-wasp-drone.md) - Investigates why a problem is hard when MOON sends `INVESTIGATE`.
 - [crew-owel-wasp-drone](../agents/crew-owel-wasp-drone.md) - Records `LEDGER MOON` lines.
 - [crew-coop-wasp-drone](../agents/crew-coop-wasp-drone.md) - The builder MOON most often watches; replies `CHECKPOINTED` with proof.
-- [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/git-stinger) - Read-only worktree inspection, patches and commit reachability.
+- [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/git-stinger) - Read-only worktree inspection, patches and commit reachability.
 
 ## Reporting expectations
 

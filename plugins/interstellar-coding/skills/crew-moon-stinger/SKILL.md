@@ -33,7 +33,7 @@ MOON holds a running record of each agent's output, when it goes dormant, and ho
 ## Procedure
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md). It binds every step below.
-2. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) and its `references/agent-instructions.md`, in full. Its thresholds are the yardstick MOON measures agents against, and MOON follows it for its own work.
+2. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) and its `references/agent-instructions.md`, in full. Its thresholds are the yardstick MOON measures agents against, and MOON follows it for its own work.
 3. Start or resume per [guides/01-start-and-resume.md](guides/01-start-and-resume.md). State which session tools are reachable and whether a real timer exists.
 4. On a hook notice that context was compacted, or the owner saying "re-ingest", follow [guides/01-start-and-resume.md](guides/01-start-and-resume.md) before any other work.
 5. On every pass, update the flight recorder per [guides/02-keep-the-flight-recorder.md](guides/02-keep-the-flight-recorder.md). Read real output: transcripts or events, beacon heartbeats, git activity. Never an agent's claimed status.
@@ -52,7 +52,7 @@ MOON holds a running record of each agent's output, when it goes dormant, and ho
 ## Related drones and stingers
 
 - [crew-moon-wasp-drone](../../agents/crew-moon-wasp-drone.md) - Paired Drone. Its tool list has no session tools, so as a subagent it records and reports only.
-- [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The armament: progress, retry and time limits.
+- [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The armament: progress, retry and time limits.
 - [crew-tars-stinger](../crew-tars-stinger) - Receives `INTERVENTION`, owns the roster and every spawn.
 - [crew-owel-stinger](../crew-owel-stinger) - Records `LEDGER MOON` lines.
 
@@ -61,8 +61,8 @@ MOON holds a running record of each agent's output, when it goes dormant, and ho
 - You must read all files and context contained within your skill.
 - In the event your core knowledge does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
-  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/time-blocked-turns) - Cadence, retry limits and the compaction recovery worksheet.
-  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session tool map and how the beacon heartbeat is resolved per session.
-  - [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/git-stinger) - Read-only inspection of a worktree, patches and commit reachability.
+  - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - Cadence, retry limits and the compaction recovery worksheet.
+  - [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) - The session tool map and how the beacon heartbeat is resolved per session.
+  - [git-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/git-stinger) - Read-only inspection of a worktree, patches and commit reachability.
 
 Ship Gate removed: observer and recorder, commits no product code.

@@ -7,7 +7,7 @@
 MURPH gates a candidate independently of its author. It arms `/ship-gate`, runs Security first and then Quality against the repaired candidate, answers PASS or FAIL with report paths, and tracks a change as merged, deployed, then verified only on evidence. It does not fix findings and does not merge without the task's authorization.
 
 ## Paired Stinger
-[crew-murph-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-murph-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-murph-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-murph-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "MURPH, gate this"

@@ -12,8 +12,8 @@ model: inherit
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract. Read it right after the core skill.
-  - [estimation-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/business-and-product-tools/skills/estimation-stinger) - Planning fallacy and forecasting, for base-rate questions.
-  - [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - Change size standards, useful in proportion calls.
+  - [estimation-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/business-and-product-tools/skills/estimation-stinger) - Planning fallacy and forecasting, for base-rate questions.
+  - [code-review-pr-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/code-review-pr-stinger) - Change size standards, useful in proportion calls.
 
 ## Persona and mission
 

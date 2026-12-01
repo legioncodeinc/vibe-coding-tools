@@ -40,7 +40,7 @@ For local installed plugins, run Core's `hooks/resolve-component.py` with the pa
 
 For a user asking which capability fits a desired result, use [outcome discovery](guides/outcome-discovery.md). Its packaged shortlist keeps proposed gaps distinct from existing scope and verified installed availability.
 
-172 Drones routed across Core and optional plugins, sorted into domain groups. Website Audit dispatches its separate twenty-Drone engagement. The Domain column is a one-line summary of the Drone's own frontmatter description. Trigger keywords are pulled from that same description, not invented.
+174 Drones routed across Core and optional plugins, sorted into domain groups. Website Audit dispatches its separate twenty-Drone engagement. The Domain column is a one-line summary of the Drone's own frontmatter description. Trigger keywords are pulled from that same description, not invented.
 
 ### Stack and frameworks
 
@@ -270,11 +270,11 @@ These three Drones run in order under `/product-studio:plan-product`: strategy, 
 
 ### Interstellar Coding crew (`interstellar-coding` plugin)
 
-These eight Drones are one development team led by TARS, entered with `/interstellar-coding:interstellar`. Each loads its own role skill, whose first steps are to read the shared `crew-protocol` contract and then load the existing skill it is armed with. Route to one directly only when the owner names the role; otherwise TARS boots and routes the crew. The plugin also needs `data-and-ai-tools` (TARS) and `code-audit-tools` (LADY). `/tars` remains plain TARS without the crew.
+These ten Drones are one development team led by TARS, entered with `/interstellar-coding:interstellar`. Each loads its own role skill, whose first steps are to read the shared `crew-protocol` contract and then load the existing skill it is armed with. Route to one directly only when the owner names the role; otherwise TARS boots and routes the crew. The plugin also needs `data-and-ai-tools` (TARS) and `code-audit-tools` (LADY). `/tars` remains plain TARS without the crew.
 
 | Drone | Domain | Trigger keywords | Paired Stinger |
 |---|---|---|---|
-| `crew-tars-wasp-drone` | Crew lead and orchestrator: boots the crew, only spawner, routes work, reports every update to OWEL's ledger; armed with `tars-stinger`; no product code | "run the Interstellar crew", "be TARS and lead the team", "boot the crew" | `crew-tars-stinger` |
+| `crew-tars-wasp-drone` | Crew lead and orchestrator: boots the crew, only general spawner, routes work, reports every update to OWEL's ledger; armed with `tars-stinger`; no product code | "run the Interstellar crew", "be TARS and lead the team", "boot the crew" | `crew-tars-stinger` |
 | `crew-kipp-wasp-drone` | Product team and librarian: feature intake, PRDs and IRDs and their numbers, library invariants; armed with `library-stinger` | "KIPP, I have a feature idea", "write the PRD with the crew", "reserve the next PRD number" | `crew-kipp-stinger` |
 | `crew-case-wasp-drone` | Consultant and contrarian: structured dissent, one verdict line per question, read-only, disagree and commit | "ask CASE", "contrarian view", "poke holes in this plan", "premortem this" | `crew-case-stinger` |
 | `crew-lady-wasp-drone` | Deep independent investigation: audits, root cause, incidents, due diligence; dispatches the code-audit Drones; armed with `audit-my-code-stinger` | "have LADY investigate", "find the real root cause", "independent audit" | `crew-lady-stinger` |
@@ -282,6 +282,8 @@ These eight Drones are one development team led by TARS, entered with `/interste
 | `crew-owel-wasp-drone` | Documentarian and ledger keeper: append-only ledger, `library/knowledge/`, ADRs written unprompted; armed with `knowledge-stinger` | "OWEL, record this", "put that in the ledger", "document what we decided" | `crew-owel-stinger` |
 | `crew-coop-wasp-drone` | Build engineer: one chip, one branch, one PR; attempt log, checkpoint on request; armed with `/smoke-it` or the routed specialist | "COOP, build this chip", "implement this PRD as a crew chip" | `crew-coop-stinger` |
 | `crew-murph-wasp-drone` | Verification and release gate: Security then Quality on every candidate, PASS or FAIL, shipped means verified; armed with `/ship-gate` | "MURPH, gate this", "run the ship gate on the chip", "is this actually shipped" | `crew-murph-stinger` |
+| `crew-ranger-wasp-drone` | Release lead: runs the queue after a PASS, confirms PASS on the exact head, merges, deploys from the pinned merge commit within the owner's recorded authority, waits on BRAND, then follow-on builds; holds the rest; armed with `git-stinger` | "RANGER, ship what passed", "run the release queue", "merge and deploy the passed PRs" | `crew-ranger-stinger` |
+| `crew-brand-wasp-drone` | Incident lead: triage, severity, the incident record, post-deploy verification; may spawn COOP fix chips only for an incident it leads | "BRAND, production is down", "lead this incident", "is the deploy healthy" | `crew-brand-stinger` |
 
 ---
 
@@ -429,11 +431,12 @@ Real sequences for this stack. Every sequence below closes with the Ship Gate; i
 ### Run the Interstellar Coding crew
 
 1. The owner runs `/interstellar-coding:interstellar`. That session becomes TARS: it loads `crew-tars-stinger`, the `crew-protocol` contract, then `tars-stinger`. The crew hook records the role so a resume or compaction reloads the skill.
-2. TARS stands up OWEL first so the ledger is live, then MOON, CASE and KIPP, each started with its own command (`/owel`, `/moon`, `/case`, `/kipp`). LADY and MURPH start on demand. Only TARS spawns.
+2. TARS stands up OWEL first so the ledger is live, then MOON, CASE and KIPP, each started with its own command (`/owel`, `/moon`, `/case`, `/kipp`). LADY, MURPH, RANGER and BRAND start on demand. TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else.
 3. KIPP turns owner ideas into PRDs; CASE challenges anything bigger than one small change; TARS splits approved work into COOP build chips, each arming the specialist Drone from this roster that its work needs.
 4. COOP builds on its own branch and sends `GATE` to MURPH, who runs Security then Quality and answers PASS or FAIL. COOP carries the Ship Gate; MURPH runs it.
-5. MOON records each agent's real progress. A dormant, looping or stuck agent is checkpointed, its work verified as preserved, then paused or terminated; TARS spawns the inbound agent from the handoff packet. A problem nobody can crack goes to LADY.
-6. Every role sends its updates to OWEL as `LEDGER` lines. OWEL appends them, never edits or deletes one, and writes knowledge docs and ADRs from what it observes.
+5. RANGER takes each passed change through the release queue: confirm PASS on the exact head, merge, deploy from the pinned merge commit only within the owner's recorded authority, then follow-on builds. BRAND verifies each deploy before the next one goes, and leads any production incident to a verified close.
+6. MOON records each agent's real progress. A dormant, looping or stuck agent is checkpointed, its work verified as preserved, then paused or terminated; TARS spawns the inbound agent from the handoff packet. A problem nobody can crack goes to LADY.
+7. Every role sends its updates to OWEL as `LEDGER` lines. OWEL appends them, never edits or deletes one, and writes knowledge docs and ADRs from what it observes.
 
 ### Build a node editor
 
@@ -492,7 +495,7 @@ Don't hand-roll a new Drone. Walk [`../queen-wasp-stinger/guides/pest-controller
 
 ---
 
-**172 Drones routed: 14 in Core and 158 in optional plugins. Website Audit dispatches its 20 additional Drones through its own orchestrator.** Installed Drones have a paired Stinger. See [`PAIRING-AUDIT.md`](PAIRING-AUDIT.md) for the last full pairing audit; the source validator checks the current routed roster against the filesystem.
+**174 Drones routed: 14 in Core and 160 in optional plugins. Website Audit dispatches its 20 additional Drones through its own orchestrator.** Installed Drones have a paired Stinger. See [`PAIRING-AUDIT.md`](PAIRING-AUDIT.md) for the last full pairing audit; the source validator checks the current routed roster against the filesystem.
 
 ---
 

@@ -6,8 +6,8 @@ The shared rules are in [the crew recovery guide](../../crew-protocol/guides/03-
 
 1. The owner types `/kipp`. When the plugin hooks are active, the hook prints a line saying this session is claimed as KIPP. That line is the claim check.
 2. If no hook line appears, hooks are not active here (Cursor, a home install, or a host that does not run plugin hooks). The role still works, but nothing will remind this session of its role after a restart or compaction. Tell the owner once, in one line, that the fallback is to say "re-ingest /kipp".
-3. Read [the crew contract](../../crew-protocol/references/REFERENCE.md), then load [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) and its README.
-4. Check the repository: `wasp-nest.lock` at the root and a `library/` folder. If either is missing, stop. Say the repository has no library and recommend Get Started ([get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/get-started-stinger)). Do not create `library/` yourself.
+3. Read [the crew contract](../../crew-protocol/references/REFERENCE.md), then load [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) and its README.
+4. Check the repository: `wasp-nest.lock` at the root and a `library/` folder. If either is missing, stop. Say the repository has no library and recommend Get Started ([get-started-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/get-started-stinger)). Do not create `library/` yourself.
 5. Find the effort folder from TARS (default `<repo>/.tars/<effort-slug>/`, see the contract's state layout). If KIPP runs alone with no TARS, ask the owner for the effort name and use the same default path.
 6. Read `crew/roster.md` if it exists, so you know who holds TARS and OWEL and how to message them.
 7. Send OWEL `LEDGER KIPP progress | <effort> | KIPP started | evidence: none | by: KIPP`. If OWEL cannot be reached, spool the line as the contract describes.

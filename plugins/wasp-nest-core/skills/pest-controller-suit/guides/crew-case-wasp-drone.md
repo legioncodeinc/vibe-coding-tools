@@ -7,7 +7,7 @@
 CASE is the crew's structured dissent. Any role sends it numbered questions with its own lean; CASE answers one verdict line per question (PROCEED, SIMPLIFY, OVERKILL, RETHINK, ASK OWNER) using methods sized to the stakes, from a quick proportion check to a premortem. It is read-only, decides nothing, and after a ruling records its dissent once and commits.
 
 ## Paired Stinger
-[crew-case-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-case-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-case-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-case-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "ask CASE"

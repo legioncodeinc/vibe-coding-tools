@@ -4,7 +4,7 @@ A command gives a repeatable job a short name. It answers **what whole workflow 
 
 ## Choose the right command
 
-The catalog defines eighty-five source commands: nine in Core and seventy-six in optional plugins. The tables below list the main entry points; `plugin-catalog.json` has the complete list per plugin. The Core commands below are shown by short name; native Claude uses the `wasp-nest-core:` prefix. Local home installations also expose flat commands.
+The catalog defines eighty-eight source commands: nine in Core and seventy-nine in optional plugins. The tables below list the main entry points; `plugin-catalog.json` has the complete list per plugin. The Core commands below are shown by short name; native Claude uses the `wasp-nest-core:` prefix. Local home installations also expose flat commands.
 
 | Command | Use it when | Expected result |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Install the owning plugin and its prerequisites before choosing an optional work
 | `browser-and-app-testing-tools` | `/browser-and-app-testing-tools:webapp-capture` | Scoped live-app capture and visual inventory. |
 | `app-primer-zero` | `/app-primer-zero:app-primer-zero` | App preparation and dependency-ordered handoff before implementation. |
 | `product-studio` | `/product-studio:plan-product` | Strategy, UX design and the build plan (PRD map, wave plan, Definition of Done), approved stage by stage before PRDs are written. |
-| `interstellar-coding` | `/interstellar-coding:interstellar` | Stand up the crew: TARS leads KIPP, CASE, LADY, MOON, OWEL, COOP and MURPH, each with its own command (`/kipp`, `/case`, `/lady`, `/moon`, `/owel`, `/coop`, `/murph`). Needs `data-and-ai-tools` and `code-audit-tools`. |
+| `interstellar-coding` | `/interstellar-coding:interstellar` | Stand up the crew: TARS leads KIPP, CASE, LADY, MOON, OWEL, COOP, MURPH, RANGER and BRAND, each with its own command (`/kipp`, `/case`, `/lady`, `/moon`, `/owel`, `/coop`, `/murph`, `/ranger`, `/brand`). Run `/interstellar-coding:doctor` once per machine first. Needs `data-and-ai-tools` and `code-audit-tools`. |
 
 Codex exposes each owner's generated `source-command-<name>` skill. Use the exact installed selector shown by the client. A wrapper reads the existing command procedure; it does not duplicate that procedure or expand its authority.
 

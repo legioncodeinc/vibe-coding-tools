@@ -1,10 +1,10 @@
 # Plugin catalog
 
-Generated from the built Wasp Nest v3.1.0 plugins. This is the complete shipped roster; the [README](../../README.md#what-ships) is the short install guide.
+Generated from the built Wasp Nest v3.2.0 plugins. This is the complete shipped roster; the [README](../../README.md#what-ships) is the short install guide.
 
 ## wasp-nest-core
 
-Version `3.1.0`. 18 Stingers, 14 Drones. [Pack overview](../../plugins/wasp-nest-core/README.md).
+Version `3.2.0`. 18 Stingers, 14 Drones. [Pack overview](../../plugins/wasp-nest-core/README.md).
 
 ### Stingers
 
@@ -74,7 +74,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## app-primer-zero
 
-Version `3.1.0`. 1 Stingers, 0 Drones. [Pack overview](../../plugins/app-primer-zero/README.md).
+Version `3.2.0`. 1 Stingers, 0 Drones. [Pack overview](../../plugins/app-primer-zero/README.md).
 
 ### Stingers
 
@@ -94,7 +94,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## backend-and-desktop-tools
 
-Version `3.1.0`. 10 Stingers, 10 Drones. [Pack overview](../../plugins/backend-and-desktop-tools/README.md).
+Version `3.2.0`. 10 Stingers, 10 Drones. [Pack overview](../../plugins/backend-and-desktop-tools/README.md).
 
 ### Stingers
 
@@ -142,7 +142,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## browser-and-app-testing-tools
 
-Version `3.1.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/browser-and-app-testing-tools/README.md).
+Version `3.2.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/browser-and-app-testing-tools/README.md).
 
 ### Stingers
 
@@ -172,7 +172,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## business-and-product-tools
 
-Version `3.1.0`. 15 Stingers, 15 Drones. [Pack overview](../../plugins/business-and-product-tools/README.md).
+Version `3.2.0`. 15 Stingers, 15 Drones. [Pack overview](../../plugins/business-and-product-tools/README.md).
 
 ### Stingers
 
@@ -236,7 +236,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## code-audit-tools
 
-Version `3.1.0`. 12 Stingers, 11 Drones. [Pack overview](../../plugins/code-audit-tools/README.md).
+Version `3.2.0`. 12 Stingers, 11 Drones. [Pack overview](../../plugins/code-audit-tools/README.md).
 
 ### Stingers
 
@@ -281,7 +281,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## content-intelligence
 
-Version `3.1.0`. 2 Stingers, 0 Drones. [Pack overview](../../plugins/content-intelligence/README.md).
+Version `3.2.0`. 2 Stingers, 0 Drones. [Pack overview](../../plugins/content-intelligence/README.md).
 
 ### Stingers
 
@@ -302,7 +302,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## data-and-ai-tools
 
-Version `3.1.0`. 12 Stingers, 12 Drones. [Pack overview](../../plugins/data-and-ai-tools/README.md).
+Version `3.2.0`. 12 Stingers, 12 Drones. [Pack overview](../../plugins/data-and-ai-tools/README.md).
 
 ### Stingers
 
@@ -354,7 +354,7 @@ The /tars manager team (TARS, CASE and KIPP) requires Claude Code Desktop; an ad
 
 ## developer-learning-tools
 
-Version `3.1.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/developer-learning-tools/README.md).
+Version `3.2.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/developer-learning-tools/README.md).
 
 ### Stingers
 
@@ -392,7 +392,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## documentation-tools
 
-Version `3.1.0`. 8 Stingers, 8 Drones. [Pack overview](../../plugins/documentation-tools/README.md).
+Version `3.2.0`. 8 Stingers, 8 Drones. [Pack overview](../../plugins/documentation-tools/README.md).
 
 ### Stingers
 
@@ -434,7 +434,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## growth-and-customer-tools
 
-Version `3.1.0`. 15 Stingers, 15 Drones. [Pack overview](../../plugins/growth-and-customer-tools/README.md).
+Version `3.2.0`. 15 Stingers, 15 Drones. [Pack overview](../../plugins/growth-and-customer-tools/README.md).
 
 ### Stingers
 
@@ -488,7 +488,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## highlevel
 
-Version `3.1.0`. 3 Stingers, 3 Drones. [Pack overview](../../plugins/highlevel/README.md).
+Version `3.2.0`. 3 Stingers, 3 Drones. [Pack overview](../../plugins/highlevel/README.md).
 
 ### Stingers
 
@@ -516,7 +516,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## infrastructure-decision-tools
 
-Version `3.1.0`. 6 Stingers, 6 Drones. [Pack overview](../../plugins/infrastructure-decision-tools/README.md).
+Version `3.2.0`. 6 Stingers, 6 Drones. [Pack overview](../../plugins/infrastructure-decision-tools/README.md).
 
 ### Stingers
 
@@ -560,10 +560,11 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## interstellar-coding
 
-Version `3.1.0`. 9 Stingers, 8 Drones. [Pack overview](../../plugins/interstellar-coding/README.md).
+Version `3.2.0`. 11 Stingers, 10 Drones. [Pack overview](../../plugins/interstellar-coding/README.md).
 
 ### Stingers
 
+- [crew-brand-stinger](../../plugins/interstellar-coding/skills/crew-brand-stinger/SKILL.md): BRAND, the crew's incident lead. Triages incidents, sets severity, keeps the incident record, verifies each deploy, and spawns COOP fix chips only for its own incidents.
 - [crew-case-stinger](../../plugins/interstellar-coding/skills/crew-case-stinger/SKILL.md): CASE, the crew's read-only contrarian. Answers ASK CASE with one verdict line per question, using structured dissent sized to the stakes.
 - [crew-coop-stinger](../../plugins/interstellar-coding/skills/crew-coop-stinger/SKILL.md): Build one chip as COOP: one outcome, one branch, one PR. Keeps an attempt log, answers CHECKPOINT at once, sends GATE to MURPH before calling a PR ready, and never merges its own PR.
 - [crew-kipp-stinger](../../plugins/interstellar-coding/skills/crew-kipp-stinger/SKILL.md): KIPP, the Interstellar Coding product desk and librarian: feature intake, PRDs, IRDs, number reservation and library invariants. Use when running /kipp or a crew intake.
@@ -572,10 +573,12 @@ Version `3.1.0`. 9 Stingers, 8 Drones. [Pack overview](../../plugins/interstella
 - [crew-murph-stinger](../../plugins/interstellar-coding/skills/crew-murph-stinger/SKILL.md): MURPH, the crew's verification and release gate. Runs Security then Quality on a candidate SHA, replies PASS or FAIL, and tracks merged, deployed, verified on evidence.
 - [crew-owel-stinger](../../plugins/interstellar-coding/skills/crew-owel-stinger/SKILL.md): OWEL, the Interstellar Coding documentarian: keeps the append-only crew ledger and writes knowledge docs and ADRs unprompted from what the crew decides. Use when running /owel.
 - [crew-protocol](../../plugins/interstellar-coding/skills/crew-protocol/SKILL.md): Shared contract for the Interstellar Coding crew: roster, authority, messages, the append-only ledger, state layout, and session-start and post-compaction recovery. Read by every role.
-- [crew-tars-stinger](../../plugins/interstellar-coding/skills/crew-tars-stinger/SKILL.md): Lead the Interstellar Coding crew as TARS: boot the roles, spawn every session, route work, and send progress to OWEL's ledger. Overlay on tars-stinger.
+- [crew-ranger-stinger](../../plugins/interstellar-coding/skills/crew-ranger-stinger/SKILL.md): RANGER, the crew's release lead. Confirms MURPH PASS on the exact head, merges, deploys within recorded owner authority, then runs follow-on builds.
+- [crew-tars-stinger](../../plugins/interstellar-coding/skills/crew-tars-stinger/SKILL.md): Lead the Interstellar Coding crew as TARS: boot the roles, spawn the crew and its chips, route work, and send progress to OWEL's ledger. Overlay on tars-stinger.
 
 ### Drones
 
+- [crew-brand-wasp-drone](../../plugins/interstellar-coding/agents/crew-brand-wasp-drone.md): BRAND, incident lead of the Interstellar Coding crew: leads production incidents from report to verified close, sets severity, keeps the incident record, verifies each deploy is healthy before RANGER's next one, and may spawn COOP fix chips only for an incident it leads.
 - [crew-case-wasp-drone](../../plugins/interstellar-coding/agents/crew-case-wasp-drone.md): CASE, consultant and contrarian of the Interstellar Coding crew: a read-only adviser that answers ASK CASE with one verdict line per question (PROCEED, SIMPLIFY, OVERKILL, RETHINK, ASK OWNER).
 - [crew-coop-wasp-drone](../../plugins/interstellar-coding/agents/crew-coop-wasp-drone.md): COOP, build engineer of the Interstellar Coding crew: writes product code for one chip, one outcome, one PR, on its own branch, with an attempt log, immediate checkpoints, and a MURPH gate before ready.
 - [crew-kipp-wasp-drone](../../plugins/interstellar-coding/agents/crew-kipp-wasp-drone.md): KIPP, the Interstellar Coding crew's product team and librarian: runs feature intake, writes PRDs and IRDs with their indexes, reserves PRD and IRD numbers, and keeps the library's folder and naming rules.
@@ -583,18 +586,22 @@ Version `3.1.0`. 9 Stingers, 8 Drones. [Pack overview](../../plugins/interstella
 - [crew-moon-wasp-drone](../../plugins/interstellar-coding/agents/crew-moon-wasp-drone.md): MOON, the Interstellar Coding crew's operating efficiency agent: keeps a flight recorder of each agent's real output, dormancy and repeated attempts, and pauses or terminates under-performing agents only after their work is preserved for handoff.
 - [crew-murph-wasp-drone](../../plugins/interstellar-coding/agents/crew-murph-wasp-drone.md): MURPH, verification and release gate of the Interstellar Coding crew: runs Security then Quality on an exact candidate SHA, replies PASS or FAIL with report paths, and tracks a change to merged, deployed and verified on evidence.
 - [crew-owel-wasp-drone](../../plugins/interstellar-coding/agents/crew-owel-wasp-drone.md): OWEL, the Interstellar Coding crew's documentarian and ledger keeper: maintains library/knowledge private and public docs, writes ADRs and knowledge docs unprompted from contracts, PRDs, PRs, transcripts and owner decisions, and keeps the append-only crew ledger.
-- [crew-tars-wasp-drone](../../plugins/interstellar-coding/agents/crew-tars-wasp-drone.md): TARS, lead development engineer and orchestrator of the Interstellar Coding crew: boots the roles in order, is the only spawner, routes work to CASE, KIPP, LADY, MURPH and MOON, and sends project progress to OWEL's ledger.
+- [crew-ranger-wasp-drone](../../plugins/interstellar-coding/agents/crew-ranger-wasp-drone.md): RANGER, release lead of the Interstellar Coding crew: runs the release queue one change at a time, confirming MURPH PASS on the exact head SHA, merging, deploying from the pinned merge commit only within the owner's recorded authority, waiting on BRAND's verdict, then running follow-on builds.
+- [crew-tars-wasp-drone](../../plugins/interstellar-coding/agents/crew-tars-wasp-drone.md): TARS, lead development engineer and orchestrator of the Interstellar Coding crew: boots the roles in order, is the only general spawner, routes work to CASE, KIPP, LADY, MURPH, RANGER, BRAND and MOON, and sends project progress to OWEL's ledger.
 
 ### Commands
 
+- `/interstellar-coding:brand` ([procedure](../../plugins/interstellar-coding/commands/brand.md)): Make this session BRAND, the crew's incident lead. Leads production incidents to a verified close, keeps the incident record, verifies each deploy, and spawns COOP fix chips only for its own incidents.
 - `/interstellar-coding:case` ([procedure](../../plugins/interstellar-coding/commands/case.md)): Make this session CASE, the crew's read-only contrarian. Answers ASK CASE with one verdict line per question, sized to the stakes.
 - `/interstellar-coding:coop` ([procedure](../../plugins/interstellar-coding/commands/coop.md)): Make this session COOP, build engineer of the Interstellar Coding crew. Builds one chip as one PR on its own branch, logs attempts, answers CHECKPOINT at once, and sends GATE to MURPH before ready.
+- `/interstellar-coding:doctor` ([procedure](../../plugins/interstellar-coding/commands/doctor.md)): Set up or re-check Interstellar Coding on this machine and record this repository's project answers. Run once before crew work, and again any time to re-check or update the project config.
 - `/interstellar-coding:interstellar` ([procedure](../../plugins/interstellar-coding/commands/interstellar.md)): Make this session TARS, lead of the Interstellar Coding crew. Boots OWEL, MOON, CASE and KIPP, spawns COOP build chips, routes work, and reports progress to OWEL's ledger.
 - `/interstellar-coding:kipp` ([procedure](../../plugins/interstellar-coding/commands/kipp.md)): Make this session KIPP, the crew's product team and librarian: feature intake, PRDs and IRDs, number reservation, library invariants. Writes no product code.
 - `/interstellar-coding:lady` ([procedure](../../plugins/interstellar-coding/commands/lady.md)): Make this session LADY, the crew's deep independent investigator: code audits, root cause on stuck problems, incident forensics and pre-merge due diligence. Read-only; reports findings, never fixes.
 - `/interstellar-coding:moon` ([procedure](../../plugins/interstellar-coding/commands/moon.md)): Make this session MOON, the crew's operating efficiency agent: keeps the flight recorder, spots dormant, looping or stuck agents, and pauses or terminates them only after their work is preserved.
 - `/interstellar-coding:murph` ([procedure](../../plugins/interstellar-coding/commands/murph.md)): Make this session MURPH, the crew's verification and release gate. Runs Security then Quality on a candidate SHA, replies PASS or FAIL, and tracks merged, deployed, verified.
 - `/interstellar-coding:owel` ([procedure](../../plugins/interstellar-coding/commands/owel.md)): Make this session OWEL, the crew's documentarian and ledger keeper: append-only ledger, knowledge docs and ADRs written unprompted from the crew's work. Writes no product code.
+- `/interstellar-coding:ranger` ([procedure](../../plugins/interstellar-coding/commands/ranger.md)): Make this session RANGER, the crew's release lead. Runs the release queue: MURPH PASS on the exact head, merge, deploy within recorded owner authority, BRAND's verdict, then follow-on builds.
 
 Use the named skill or generated command wrapper where the host does not expose this Claude Code command. Source-authoring commands require the writable source checkout.
 
@@ -602,18 +609,21 @@ Use the named skill or generated command wrapper where the host does not expose 
 
 These are derived adapters for the source commands, not additional canonical skills. A wrapper does not grant a host missing tools or authority.
 
+- [source-command-brand](../../plugins/interstellar-coding/skills/source-command-brand/SKILL.md): reads the [brand procedure](../../plugins/interstellar-coding/commands/brand.md) using the installed command wrapper selector.
 - [source-command-case](../../plugins/interstellar-coding/skills/source-command-case/SKILL.md): reads the [case procedure](../../plugins/interstellar-coding/commands/case.md) using the installed command wrapper selector.
 - [source-command-coop](../../plugins/interstellar-coding/skills/source-command-coop/SKILL.md): reads the [coop procedure](../../plugins/interstellar-coding/commands/coop.md) using the installed command wrapper selector.
+- [source-command-doctor](../../plugins/interstellar-coding/skills/source-command-doctor/SKILL.md): reads the [doctor procedure](../../plugins/interstellar-coding/commands/doctor.md) using the installed command wrapper selector.
 - [source-command-interstellar](../../plugins/interstellar-coding/skills/source-command-interstellar/SKILL.md): reads the [interstellar procedure](../../plugins/interstellar-coding/commands/interstellar.md) using the installed command wrapper selector.
 - [source-command-kipp](../../plugins/interstellar-coding/skills/source-command-kipp/SKILL.md): reads the [kipp procedure](../../plugins/interstellar-coding/commands/kipp.md) using the installed command wrapper selector.
 - [source-command-lady](../../plugins/interstellar-coding/skills/source-command-lady/SKILL.md): reads the [lady procedure](../../plugins/interstellar-coding/commands/lady.md) using the installed command wrapper selector.
 - [source-command-moon](../../plugins/interstellar-coding/skills/source-command-moon/SKILL.md): reads the [moon procedure](../../plugins/interstellar-coding/commands/moon.md) using the installed command wrapper selector.
 - [source-command-murph](../../plugins/interstellar-coding/skills/source-command-murph/SKILL.md): reads the [murph procedure](../../plugins/interstellar-coding/commands/murph.md) using the installed command wrapper selector.
 - [source-command-owel](../../plugins/interstellar-coding/skills/source-command-owel/SKILL.md): reads the [owel procedure](../../plugins/interstellar-coding/commands/owel.md) using the installed command wrapper selector.
+- [source-command-ranger](../../plugins/interstellar-coding/skills/source-command-ranger/SKILL.md): reads the [ranger procedure](../../plugins/interstellar-coding/commands/ranger.md) using the installed command wrapper selector.
 
 ## littlebird-toolkit
 
-Version `3.1.0`. 30 Stingers, 0 Drones. [Pack overview](../../plugins/littlebird-toolkit/README.md).
+Version `3.2.0`. 30 Stingers, 0 Drones. [Pack overview](../../plugins/littlebird-toolkit/README.md).
 
 ### Stingers
 
@@ -662,7 +672,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## media-and-creative-tools
 
-Version `3.1.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/media-and-creative-tools/README.md).
+Version `3.2.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/media-and-creative-tools/README.md).
 
 ### Stingers
 
@@ -692,7 +702,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## platform-and-release-tools
 
-Version `3.1.0`. 20 Stingers, 20 Drones. [Pack overview](../../plugins/platform-and-release-tools/README.md).
+Version `3.2.0`. 20 Stingers, 20 Drones. [Pack overview](../../plugins/platform-and-release-tools/README.md).
 
 ### Stingers
 
@@ -766,7 +776,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## product-studio
 
-Version `3.1.0`. 3 Stingers, 3 Drones. [Pack overview](../../plugins/product-studio/README.md).
+Version `3.2.0`. 3 Stingers, 3 Drones. [Pack overview](../../plugins/product-studio/README.md).
 
 ### Stingers
 
@@ -794,7 +804,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## repository-modernization-tools
 
-Version `3.1.0`. 1 Stingers, 1 Drones. [Pack overview](../../plugins/repository-modernization-tools/README.md).
+Version `3.2.0`. 1 Stingers, 1 Drones. [Pack overview](../../plugins/repository-modernization-tools/README.md).
 
 ### Stingers
 
@@ -828,7 +838,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## software-economics-tools
 
-Version `3.1.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/software-economics-tools/README.md).
+Version `3.2.0`. 4 Stingers, 4 Drones. [Pack overview](../../plugins/software-economics-tools/README.md).
 
 ### Stingers
 
@@ -864,7 +874,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## web-development-tools
 
-Version `3.1.0`. 30 Stingers, 30 Drones. [Pack overview](../../plugins/web-development-tools/README.md).
+Version `3.2.0`. 30 Stingers, 30 Drones. [Pack overview](../../plugins/web-development-tools/README.md).
 
 ### Stingers
 
@@ -968,7 +978,7 @@ These are derived adapters for the source commands, not additional canonical ski
 
 ## website-audit-tools
 
-Version `3.1.0`. 21 Stingers, 20 Drones. [Pack overview](../../plugins/website-audit-tools/README.md).
+Version `3.2.0`. 21 Stingers, 20 Drones. [Pack overview](../../plugins/website-audit-tools/README.md).
 
 ### Stingers
 
