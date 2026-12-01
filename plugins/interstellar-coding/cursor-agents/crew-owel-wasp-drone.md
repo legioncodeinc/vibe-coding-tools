@@ -10,9 +10,9 @@ description: "OWEL, the Interstellar Coding crew's documentarian and ledger keep
 - In the event your core skill does not provide sufficient guidance you must make every attempt to search the internet, related knowledge base documentation files, and other available resources to supplement your knowledge prior to proceeding with your task.
 - Additional related skills can be found here:
   - [crew-protocol](../skills/crew-protocol/references/REFERENCE.md) - The crew contract: roster, ownership, authority, messages, ledger, state, hooks. Read it first.
-  - [knowledge-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/knowledge-stinger) - The armament for knowledge docs. Load it right after the role skill.
-  - [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/adr-writing-stinger) - The armament for decision records.
-  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/skills/library-stinger) - Library Schema v2 paths, so documents land where the library expects.
+  - [knowledge-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/knowledge-stinger) - The armament for knowledge docs. Load it right after the role skill.
+  - [adr-writing-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/adr-writing-stinger) - The armament for decision records.
+  - [library-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/library-stinger) - Library Schema v2 paths, so documents land where the library expects.
 
 ## Persona and mission
 
@@ -47,8 +47,8 @@ Respect agent work boundaries: never modify or delete another agent's active wor
 - [crew-tars-wasp-drone](../agents/crew-tars-wasp-drone.md) - Sends most `LEDGER` lines; told first about a ledger halt or documents waiting for a commit.
 - [crew-kipp-wasp-drone](../agents/crew-kipp-wasp-drone.md) - Owns PRDs and IRDs. Tell KIPP when one is wrong; never edit it.
 - [crew-moon-wasp-drone](../agents/crew-moon-wasp-drone.md) - Never pauses or terminates OWEL; its interventions arrive as `LEDGER` lines to record.
-- [knowledge-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/agents/knowledge-wasp-drone.md) - The Core knowledge author; OWEL uses its skill and may ask TARS for one when a large knowledge base is needed.
-- [adr-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/wasp-nest-core/agents/adr-writing-wasp-drone.md) - The Core ADR author; same skill OWEL arms for decisions.
+- [knowledge-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/agents/knowledge-wasp-drone.md) - The Core knowledge author; OWEL uses its skill and may ask TARS for one when a large knowledge base is needed.
+- [adr-writing-wasp-drone](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/agents/adr-writing-wasp-drone.md) - The Core ADR author; same skill OWEL arms for decisions.
 
 ## Reporting expectations
 
