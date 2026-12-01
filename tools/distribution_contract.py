@@ -12,7 +12,7 @@ EXPECTED_PLUGINS = frozenset({
     "developer-learning-tools", "software-economics-tools", "infrastructure-decision-tools",
     "repository-modernization-tools", "product-studio", "interstellar-coding",
 })
-CANONICAL_TOTALS = {"skill": 232, "agent": 192, "command": 85}
+CANONICAL_TOTALS = {"skill": 234, "agent": 194, "command": 88}
 CORE_TOTALS = {"skill": 18, "agent": 14, "command": 9}
 IMMUTABLE_CORE = {"get-started-stinger", "library-stinger", "knowledge-stinger",
                   "quality-stinger", "security-stinger", "github-repo-health-stinger"}
@@ -22,7 +22,9 @@ IMMUTABLE_CORE = {"get-started-stinger", "library-stinger", "knowledge-stinger",
 # hooks/hooks.json, whose commands run only the listed handler files from its own hooks/ folder.
 # Approved 2026-11-25 for the Interstellar Coding crew's role hook. Every other optional plugin
 # is still refused, and a listed plugin is refused the moment it carries anything else.
-PACK_HOOK_OWNERS = {"interstellar-coding": frozenset({"crew-hook.mjs"})}
+PACK_HOOK_OWNERS = {"interstellar-coding": frozenset({"crew-hook.mjs", "crew-compliance.mjs", "first-run.mjs"})}
+# Imported modules a pack-owned hook may carry in hooks/lib/. They are never bound as commands.
+PACK_HOOK_LIBS = {"interstellar-coding": frozenset({"interstellar-env.mjs", "compliance-util.mjs"})}
 CORE_HOOK_HANDLERS = frozenset({
     "dash-guard.mjs", "component-validate.mjs", "onboarding-session.mjs", "session-start-cadence.mjs",
     "lifecycle-beacon.mjs", "tars-compaction.mjs", "register-codex-agents.py", "resolve-component.py",

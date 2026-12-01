@@ -13,7 +13,7 @@ import tomllib
 # A validation run must not add compiled companions to its own manifest tree.
 sys.dont_write_bytecode = True
 from distribution_contract import (EXPECTED_PLUGINS, CANONICAL_TOTALS, CORE_TOTALS, IMMUTABLE_CORE,
-                                   PACK_HOOK_OWNERS, CORE_HOOK_HANDLERS)
+                                   PACK_HOOK_OWNERS, PACK_HOOK_LIBS, CORE_HOOK_HANDLERS)
 from pathlib import Path
 
 
@@ -159,8 +159,18 @@ def pack_hook_errors(plugin: Path, name: str, extension: dict) -> list[str]:
         return [f"{problem}: only hooks/hooks.json may bind, with no manifest hooks field"]
     hooks_dir = plugin / "hooks"
     errors: list[str] = []
+    libs = PACK_HOOK_LIBS.get(name, frozenset())
     for entry in sorted(hooks_dir.iterdir()):
-        if entry.is_symlink() or not entry.is_file():
+        if entry.name == "lib" and libs and entry.is_dir() and not entry.is_symlink():
+            for module in sorted(entry.iterdir()):
+                if module.is_symlink() or not module.is_file():
+                    errors.append(f"{problem}: lib/{module.name} is not a regular file")
+                elif module.name not in libs:
+                    errors.append(f"{problem}: unapproved file lib/{module.name}")
+            for module in sorted(libs):
+                if not (entry / module).is_file():
+                    errors.append(f"{problem}: missing module lib/{module}")
+        elif entry.is_symlink() or not entry.is_file():
             errors.append(f"{problem}: {entry.name} is not a regular file")
         elif entry.name in CORE_HOOK_HANDLERS:
             errors.append(f"optional plugin duplicates global lifecycle hooks: {name}/{entry.name}")
