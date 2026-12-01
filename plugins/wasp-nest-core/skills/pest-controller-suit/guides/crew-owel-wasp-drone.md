@@ -7,7 +7,7 @@
 OWEL keeps the crew's append-only ledger and the repository's `library/knowledge/{private,public}/`. It appends an entry for every update other roles send, never edits or deletes one, and on its own initiative reads contracts, PRDs, PRs, decisions and transcripts to write knowledge docs and ADRs. It arms `knowledge-stinger` and `adr-writing-stinger`.
 
 ## Paired Stinger
-[crew-owel-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-owel-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-owel-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-owel-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "OWEL, record this"

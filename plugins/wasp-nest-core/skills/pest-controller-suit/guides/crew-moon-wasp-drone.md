@@ -7,7 +7,7 @@
 MOON keeps a running record of every agent: real output, when it went dormant, how many times it tried the same problem, and whether it is looping or stuck, measured against the `time-blocked-turns` cadence. It may pause or terminate an under-performing agent only after that agent's work is preserved, verified and packaged for the inbound agent TARS will spawn.
 
 ## Paired Stinger
-[crew-moon-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-moon-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.1.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
+[crew-moon-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-moon-stinger) carries the role's procedure, guides and templates. Every crew role also reads the shared [crew contract](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/interstellar-coding/skills/crew-protocol/references/REFERENCE.md) first.
 
 ## Trigger phrases
 - "MOON, who is stuck?"
