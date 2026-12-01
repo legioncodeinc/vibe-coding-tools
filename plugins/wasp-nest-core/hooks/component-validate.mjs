@@ -3,12 +3,16 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readSync } from "node:fs";
-import { relative, resolve, sep } from "node:path";
+import { homedir } from "node:os";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { performance } from "node:perf_hooks";
+import { fileURLToPath } from "node:url";
 
 const MAX_INPUT_BYTES = 262144;
 const MAX_TARGETS = 20;
 const BUDGET_MS = 4000;
+const VALIDATOR = "queen-wasp-stinger/references/scripts/per-type-validation.py";
+const HOME_TREES = [".claude/skills", ".agents/skills", ".zcode/skills"];
 const started = performance.now();
 
 function payload() {
@@ -53,19 +57,29 @@ const paths = (input.command ? patchPaths(input.command) :
   .filter((value) => typeof value === "string" && value);
 if (!paths.length) emit(data);
 
-const pluginRoot = process.env.PLUGIN_ROOT || process.env.CLAUDE_PLUGIN_ROOT || process.cwd();
-const candidates = [
-  resolve(pluginRoot, "skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(pluginRoot, "src/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(process.cwd(), "src/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(pluginRoot, ".claude/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(pluginRoot, ".agents/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(pluginRoot, ".zcode/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(process.cwd(), ".claude/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(process.cwd(), ".agents/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-  resolve(process.cwd(), ".zcode/skills/queen-wasp-stinger/references/scripts/per-type-validation.py"),
-];
-const validator = candidates.find(existsSync);
+/**
+ * The validator is executed, so the working directory is never searched: the repository being
+ * edited is untrusted, and nothing inside it can prove that it is a Wasp Nest checkout. Order: the
+ * root declared by the host or binding, the tree that holds this hook file, then the home skill
+ * trees. A checkout's own validator runs only when its hook file or PLUGIN_ROOT selects it.
+ */
+function findValidator() {
+  const home = homedir();
+  const declared = process.env.PLUGIN_ROOT || process.env.CLAUDE_PLUGIN_ROOT || "";
+  const trees = [];
+  // A relative root would resolve against the working directory.
+  if (isAbsolute(declared)) {
+    // The home binding declares $HOME, where skills/ and src/ can be anybody's clone.
+    // On Windows, $HOME can differ from homedir(), so both count as home.
+    if ([home, process.env.HOME].every((dir) => !dir || relative(declared, dir))) {
+      trees.push(resolve(declared, "skills"), resolve(declared, "src/skills"));
+    }
+    trees.push(...HOME_TREES.map((tree) => resolve(declared, tree)));
+  }
+  trees.push(fileURLToPath(new URL("../skills", import.meta.url)));
+  if (isAbsolute(home)) trees.push(...HOME_TREES.map((tree) => resolve(home, tree)));
+  return trees.map((tree) => resolve(tree, VALIDATOR)).find(existsSync);
+}
 
 // Fail-open: this runs on every edit, so an unexpected payload shape must produce an
 // empty result rather than an uncaught throw. `target` is rebuilt from the regex match
@@ -73,6 +87,7 @@ const validator = candidates.find(existsSync);
 // carry neither a shell metacharacter nor a traversal into the validator invocation.
 const failures = [];
 try {
+  const validator = findValidator();
   const targets = new Map();
   for (const path of paths) {
     const rel = relative(process.cwd(), path).split(sep).join("/");
@@ -106,9 +121,11 @@ try {
       break;
     }
     try {
+      // Python starts in the validator's folder, so the Windows search of the working directory and
+      // any relative PATH or PYTHONPATH entry resolve there, not in the edited repository.
       execFileSync(process.platform === "win32" ? "python" : "python3", [
-        validator, target, "--type", type, "--harness", "all",
-      ], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: remaining, maxBuffer: 65536 });
+        validator, resolve(process.cwd(), target), "--type", type, "--harness", "all",
+      ], { cwd: dirname(validator), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: remaining, maxBuffer: 65536 });
     } catch (error) {
       const output = `${error.stdout || ""}${error.stderr || ""}`;
       const count = output.split("\n").filter((line) => line.startsWith("ERROR")).length;

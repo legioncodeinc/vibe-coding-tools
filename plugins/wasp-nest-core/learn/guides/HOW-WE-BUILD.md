@@ -1,6 +1,6 @@
 # How We Build: From Idea to Shipped
 
-> Guide | Version 1.0 | 2026-10-12 | Current | Written for an 8th-grade reading level
+> Guide | Version 1.1 | 2026-12-01 | Current | Written for an 8th-grade reading level
 
 This guide explains, step by step, how a project goes from "I have an idea" to "it is live and it works." It follows the way Legion Code Inc. actually builds software with AI helpers and The Wasp Nest. You do not need to be an expert to follow it. Every step says what you do, what the AI does, what you get, and how you know the step is finished.
 
@@ -418,7 +418,7 @@ Product Studio plans. It does not write PRDs, contracts, or code. It hands those
 
 **What you do:** In the Claude Code desktop app, run `/tars` (in plugin mode, `/data-and-ai-tools:tars`) or say "be TARS." TARS only works in the desktop app. If it cannot find the tools it needs, it says so and stops.
 
-If you want a larger team, the Interstellar Coding plugin's `/interstellar` runs TARS with a full crew of roles. Use `/tars` or `/interstellar` for a piece of work, not both.
+If you want a larger team, the Interstellar Coding plugin's `/interstellar` runs TARS with a full crew of roles, including RANGER for releases and BRAND for incidents. Run `/interstellar-coding:doctor` once on your computer first. Use `/tars` or `/interstellar` for a piece of work, not both.
 
 ### TARS, the manager
 
@@ -816,6 +816,7 @@ These are lessons learned the hard way. None of them are required, but each one 
 This guide describes how the system is meant to work today. A few parts are still new:
 
 - **CASE and KIPP** were added to TARS on October 7, 2026. They are new, so watch their first few runs closely and report anything that seems off.
+- **The Interstellar Coding crew** was added on November 25, 2026. In 3.2.0 it gained RANGER (release lead) and BRAND (incident lead), a first-run doctor, and a compliance hook that warns a crew session when it breaks a crew rule. Sessions claim a role only from a crew command you type yourself. It is new, so watch its first few runs closely and report anything that seems off.
 - **Product Studio** is new. Its strategy, design, and planning skills fill gaps that the older tools left open: nothing used to own the wave plan or the Definition of Done.
 - **Claude Design exports** can change. If an export does not import cleanly, Product Studio's import checklist says what to check.
 - **Installed copies can lag behind.** If a command in this guide is missing, update your install.
