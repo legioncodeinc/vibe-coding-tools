@@ -115,3 +115,7 @@ Each guide is a self-contained instruction set. Read in order on first use; jump
 *Command Brief: `ai-tools/command-briefs/lighthouse-pagespeed-wasp-drone-command-brief.md`*
 *Research: `research/research-summary.md` (normal depth, 9 sources, May 2026)*
 *Forged by `stinger-forge` as part of The Wasp Nest by [Mario Aldayuz a.k.a @thenotoriousllama](https://github.com/thenotoriousllama)*
+
+## Related stingers
+
+- [site-compliance-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/main/plugins/web-development-tools/skills/site-compliance-stinger) - Uses Lighthouse accessibility runs as one part of its WCAG 2.2 AA test kit and pre-launch sign-off; this skill owns Lighthouse setup, budgets and CI.

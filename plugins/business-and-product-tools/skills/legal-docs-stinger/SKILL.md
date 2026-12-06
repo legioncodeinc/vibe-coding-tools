@@ -95,3 +95,7 @@ Re-run scripture-historian at `shallow` tier when any of the following occur:
 *Paired Angel: `ai-tools/agents/legal-docs-wasp-drone.md`*
 *Command Brief: `ai-tools/command-briefs/legal-docs-wasp-drone-command-brief.md`*
 *Research: `packs/business-and-product-tools/skills/legal-docs-stinger/research/` (source-repository research, not shipped with the plugin)*
+
+## Related stingers
+
+- [site-compliance-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/main/plugins/web-development-tools/skills/site-compliance-stinger) - Small-business website compliance: WCAG 2.2 AA, SMS and email consent wording, tracker disclosure, and short privacy policy, accessibility statement and SMS terms drafts. Hand SaaS-grade documents back here.

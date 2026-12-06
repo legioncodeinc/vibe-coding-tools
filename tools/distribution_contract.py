@@ -12,7 +12,7 @@ EXPECTED_PLUGINS = frozenset({
     "developer-learning-tools", "software-economics-tools", "infrastructure-decision-tools",
     "repository-modernization-tools", "product-studio", "interstellar-coding",
 })
-CANONICAL_TOTALS = {"skill": 234, "agent": 194, "command": 88}
+CANONICAL_TOTALS = {"skill": 235, "agent": 195, "command": 88}
 CORE_TOTALS = {"skill": 18, "agent": 14, "command": 9}
 IMMUTABLE_CORE = {"get-started-stinger", "library-stinger", "knowledge-stinger",
                   "quality-stinger", "security-stinger", "github-repo-health-stinger"}

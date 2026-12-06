@@ -40,7 +40,7 @@ For local installed plugins, run Core's `hooks/resolve-component.py` with the pa
 
 For a user asking which capability fits a desired result, use [outcome discovery](guides/outcome-discovery.md). Its packaged shortlist keeps proposed gaps distinct from existing scope and verified installed availability.
 
-174 Drones routed across Core and optional plugins, sorted into domain groups. Website Audit dispatches its separate twenty-Drone engagement. The Domain column is a one-line summary of the Drone's own frontmatter description. Trigger keywords are pulled from that same description, not invented.
+175 Drones routed across Core and optional plugins, sorted into domain groups. Website Audit dispatches its separate twenty-Drone engagement. The Domain column is a one-line summary of the Drone's own frontmatter description. Trigger keywords are pulled from that same description, not invented.
 
 ### Stack and frameworks
 
@@ -185,6 +185,7 @@ The `gohighlevel`, `highlevel-ai-studio`, and `ghl-to-mermaid` pairs above live 
 |---|---|---|---|
 | `website-wasp-drone` | Scope quick websites and build SvelteKit/Payload sites: version-aware architecture, CMS contracts, public access and sourced readiness | "build a quick website", "build a website", "add Payload CMS", "independent CMS" | `website-stinger` |
 | `seo-aeo-wasp-drone` | SvelteKit plus Payload CMS plus Vercel SEO and Answer Engine Optimization: metadata, JSON-LD, Payload SEO fields, Core Web Vitals, llms.txt | "audit SEO on this SvelteKit site", "optimize for AI Overviews", "fix Core Web Vitals" | `seo-aeo-stinger` |
+| `site-compliance-wasp-drone` | Client website compliance: WCAG 2.2 AA fixes, SMS and email consent wording, privacy and tracking-pixel disclosure, legal page drafts, test kit and pre-launch sign-off report | "make this site ADA compliant", "is this form A2P compliant", "add a privacy policy", "pre-launch compliance check" | `site-compliance-stinger` |
 | `product-tour-onboarding-ui-wasp-drone` | In-app product tour and onboarding UI: tool selection, tooltip/modal/hotspot/checklist components, segment-based triggers | "set up a product tour", "build an onboarding checklist", "our tours keep breaking after deploys" | `product-tour-onboarding-ui-stinger` |
 | `competitive-research-wasp-drone` | Competitor and dated evidence research: actual source captures, claim ledgers, unknowns, reach scenarios and chosen output packet | "research competitors", "dated research ledger", "evidence packet", "market scenarios" | `competitive-research-stinger` |
 | `icp-research-wasp-drone` | Ideal Customer Profile research from a company domain: seed from its site, fan out with Exa or Firecrawl across customers, market, hiring, reviews, news, and technographic lanes, grade stated vs revealed evidence, deliver an ICP dossier (account and role level only) | "find the ICP for example.com", "who are this company's ideal customers", "reverse-engineer this competitor's ICP", "build segments and a buying committee from public research" | `icp-research-stinger` |
@@ -399,7 +400,8 @@ Real sequences for this stack. Every sequence below closes with the Ship Gate; i
 3. `tailwind-wasp-drone` for utility and token work.
 4. `shadcn-svelte-wasp-drone` for component installs.
 5. `seo-aeo-wasp-drone` for metadata, JSON-LD, and Core Web Vitals.
-6. Ship Gate.
+6. `site-compliance-wasp-drone` for the WCAG 2.2 AA pass, form consent, privacy and tracker disclosure, legal page drafts and the pre-launch sign-off report.
+7. Ship Gate.
 
 ### Frontend design / UI implementation
 
@@ -495,7 +497,7 @@ Don't hand-roll a new Drone. Walk [`../queen-wasp-stinger/guides/pest-controller
 
 ---
 
-**174 Drones routed: 14 in Core and 160 in optional plugins. Website Audit dispatches its 20 additional Drones through its own orchestrator.** Installed Drones have a paired Stinger. See [`PAIRING-AUDIT.md`](PAIRING-AUDIT.md) for the last full pairing audit; the source validator checks the current routed roster against the filesystem.
+**175 Drones routed: 14 in Core and 161 in optional plugins. Website Audit dispatches its 20 additional Drones through its own orchestrator.** Installed Drones have a paired Stinger. See [`PAIRING-AUDIT.md`](PAIRING-AUDIT.md) for the last full pairing audit; the source validator checks the current routed roster against the filesystem.
 
 ---
 
