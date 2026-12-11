@@ -1,6 +1,6 @@
 # 02 Run the test kit
 
-Automated tools catch roughly half of WCAG issues (axe: about 57%), and a Lighthouse 100 does not count manual audits. So the kit is tools plus manual passes, every time (raw/18, raw/19, raw/02).
+Automated tools catch roughly half of WCAG issues (axe: about 57%), and a Lighthouse 100 does not count manual audits. So the kit is tools plus manual passes, every time (source 18, source 19, source 02).
 
 ## 1. Build what you test
 

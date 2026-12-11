@@ -1,6 +1,6 @@
 # Site compliance reference
 
-Field tables the Drone loads on demand. Every row cites the distillation ([distilled](research/distilled-site-compliance.md)) and through it the raw archive. Not legal advice: legal pages are drafts for the owner or a lawyer.
+Field tables the Drone loads on demand. Every row cites the distillation ([distilled](research/distilled-site-compliance.md)) and through its Sources table the primary pages. Not legal advice: legal pages are drafts for the owner or a lawyer.
 
 ## Pass criteria by area
 
@@ -8,7 +8,7 @@ Field tables the Drone loads on demand. Every row cites the distillation ([disti
 |---|---|---|---|
 | Page language | `html lang` matches the page language (`en-US`, `pt-BR`, `es-US`); translated copies change it | `scripts/compliance-scan.mjs` | WCAG 3.1.1 [01] |
 | Language of parts | Quoted text in another language (reviews, third-party form embeds) carries its own `lang` | scan (manual confirm) | WCAG 3.1.2 [01] |
-| Titles and headings | Every page has a unique descriptive `<title>` and one `h1` | scan | WCAG 2.4.2, 1.3.1 [01] |
+| Titles and headings | Every page has a unique descriptive `<title>` and one `h1` | scan (flags empty and duplicate titles; descriptive is manual) | WCAG 2.4.2, 1.3.1 [01] |
 | Zoom | Viewport meta does not set `user-scalable=no` or `maximum-scale` below 2 | scan | WCAG 1.4.4, 1.4.10 [01] |
 | Skip link | First focusable element jumps to main content | scan + keyboard | WCAG 2.4.1 [01] |
 | Images | Every `img` has `alt`; decorative ones `alt=""` | scan + axe | WCAG 1.1.1 [01][02] |
@@ -31,7 +31,7 @@ Field tables the Drone loads on demand. Every row cites the distillation ([disti
 | Pixels and visitor ID | Inventory every third-party script; disclose each in the privacy policy; prefer firing after consent; flag visitor-identification tools for owner/lawyer review | scan inventory + manual | FSCA [14], CIPA [15] |
 | Email capture | Signup says what they will get; every marketing email has postal address and working unsubscribe honored within 10 business days | template + ESP settings | CAN-SPAM [05] |
 
-Citations in brackets refer to `research/raw/NN-*.md` via the distillation.
+Citations in brackets are source numbers from the Sources table at the end of the [distillation](research/distilled-site-compliance.md), which links each primary page.
 
 ## Severity for the sign-off report
 

@@ -48,7 +48,7 @@ Bring a small-business marketing website (Next.js, SvelteKit or similar, often b
 - [references/REFERENCE.md](references/REFERENCE.md), load for pass criteria, severities and tool limits.
 - [references/templates/](references/templates/), load when drafting consent wording, legal pages or the sign-off report.
 - [references/research/distilled-site-compliance.md](references/research/distilled-site-compliance.md), load to verify any legal or WCAG claim before stating it.
-- `references/research/raw/` (source repository only, not shipped with the plugin), trace a claim to its primary source; the distillation summarizes it.
+- The Sources table at the end of the distillation links every claim to its primary page. The full fetched notes (`references/research/raw/`) stay in the source repository and are not shipped with the plugin.
 - `scripts/compliance-scan.mjs`, run at the start and after every fix round; exit code 1 means a `fail` remains.
 
 ## Related drones and stingers

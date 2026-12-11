@@ -15,7 +15,7 @@ Makes a small-business website compliant and proves it. Paired Drone: `site-comp
 
 ## Research
 
-- Raw archive: `references/research/raw/` (19 sources fetched 2026-10-19; kept in the source repository, not shipped).
+- Sources: 19 primary pages fetched 2026-10-19, listed with URLs at the end of the distillation. The raw fetched notes stay in the source repository and are not shipped.
 - Cited distillation: [references/research/distilled-site-compliance.md](references/research/distilled-site-compliance.md), with its conflicts and thin spots listed at the end.
 - Re-research every six months: TCPA revocation dates, A2P carrier rules and pixel litigation move fast.
 
