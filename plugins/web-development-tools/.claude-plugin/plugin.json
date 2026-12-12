@@ -32,6 +32,7 @@
     "./agents/react-wasp-drone.md",
     "./agents/seo-aeo-wasp-drone.md",
     "./agents/shadcn-svelte-wasp-drone.md",
+    "./agents/site-compliance-wasp-drone.md",
     "./agents/svelte-wasp-drone.md",
     "./agents/tailwind-wasp-drone.md",
     "./agents/tanstack-wasp-drone.md",

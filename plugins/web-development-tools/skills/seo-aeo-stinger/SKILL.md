@@ -72,6 +72,7 @@ This skill treats two goals as one job: ranking fast on Google and getting cited
   - [image-optimization-stinger](../image-optimization-stinger) - Deeper AVIF/WebP, responsive srcset, and blur-placeholder guidance beyond this skill's Core Web Vitals image summary.
   - [ux-ui-svelte-stinger](../ux-ui-svelte-stinger) - Svelte 5 + SvelteKit component and styling conventions for this stack; consult when an SEO fix touches shared UI.
   - [markdown-mdx-content-pipeline-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/documentation-tools/skills/markdown-mdx-content-pipeline-stinger) - Content-processing pipeline for blog/article rendering; relevant when structuring content for the AEO extractability patterns in guides/06.
+  - [site-compliance-stinger](../site-compliance-stinger) - WCAG 2.2 AA, form consent, privacy and tracker disclosure, and the pre-launch sign-off on the same pages; run it alongside SEO work before launch.
 
 ## Ship Gate
 

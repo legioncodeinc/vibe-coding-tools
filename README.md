@@ -7,7 +7,7 @@
 
 ### Get the Git life.
 
-**194 specialist Drones, 234 Stingers, commands, hooks, and rules across 22 installable plugins.**
+**195 specialist Drones, 235 Stingers, commands, hooks, and rules across 22 installable plugins.**
 
 Give your coding assistant the people, playbooks, and project memory it needs to build.
 
@@ -190,7 +190,7 @@ Marketplace release **v3.2.0**. The core and add-on packs have independent manif
 | [product-studio](plugins/product-studio/README.md) | 3.2.0 | 3 | 3 | Turn an idea into a buildable plan: product strategy, Claude-Design-grade UX, a PRD map, a wave plan and a Definition of Done. |
 | [repository-modernization-tools](plugins/repository-modernization-tools/README.md) | 3.2.0 | 1 | 1 | Compose repository baseline, safe refactoring and contributor onboarding through selected specialist owners. |
 | [software-economics-tools](plugins/software-economics-tools/README.md) | 3.2.0 | 4 | 4 | Model supplied software economics and costs with explicit scenarios and evidence. |
-| [web-development-tools](plugins/web-development-tools/README.md) | 3.2.0 | 30 | 30 | Build web interfaces and sites with React, Svelte, design systems and accessible components. |
+| [web-development-tools](plugins/web-development-tools/README.md) | 3.2.0 | 31 | 31 | Build web interfaces and sites with React, Svelte, design systems and accessible components. |
 | [website-audit-tools](plugins/website-audit-tools/README.md) | 3.2.0 | 21 | 20 | Audit a public website with crawl, SEO, accessibility, conversion and evidence-backed reports. |
 
 The [Claude catalog](.claude-plugin/marketplace.json) and [Codex catalog](.agents/plugins/marketplace.json) expose these packs individually. Runtime guides and research distillations ship with them. Raw research archives, `node_modules/`, and ingested photography models do not. The photography pack retains only its blank model template.

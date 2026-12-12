@@ -898,6 +898,7 @@
         "react-to-svelte-stinger",
         "seo-aeo-stinger",
         "shadcn-svelte-stinger",
+        "site-compliance-stinger",
         "svelte-stinger",
         "tailwind-stinger",
         "tanstack-stinger",
@@ -930,6 +931,7 @@
         "react-wasp-drone",
         "seo-aeo-wasp-drone",
         "shadcn-svelte-wasp-drone",
+        "site-compliance-wasp-drone",
         "svelte-wasp-drone",
         "tailwind-wasp-drone",
         "tanstack-wasp-drone",
@@ -990,8 +992,8 @@
       },
       "mandatory": false,
       "counts": {
-        "skill": 30,
-        "agent": 30,
+        "skill": 31,
+        "agent": 31,
         "command": 12
       },
       "source_root": "packs/web-development-tools",
@@ -1355,6 +1357,16 @@
           "kind": "command",
           "name": "vendor-component",
           "source": "packs/web-development-tools/commands/vendor-component.md"
+        },
+        {
+          "kind": "skill",
+          "name": "site-compliance-stinger",
+          "source": "packs/web-development-tools/skills/site-compliance-stinger/SKILL.md"
+        },
+        {
+          "kind": "agent",
+          "name": "site-compliance-wasp-drone",
+          "source": "packs/web-development-tools/agents/site-compliance-wasp-drone.md"
         }
       ]
     },
