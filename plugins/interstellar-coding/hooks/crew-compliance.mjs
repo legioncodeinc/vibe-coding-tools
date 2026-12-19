@@ -36,7 +36,7 @@ const WARN_AT = 0.7;            // a Jev answer above this warns; 0.3 to 0.7 log
 const CASE_WINDOW_MIN = 60;     // ASK CASE must be this recent before a spawn or a plan
 const OWNER_GRACE_MIN = 5;      // OWEL gets this long to record an owner line
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
-const ROSTER_ID = /(local_)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
+const ROSTER_ID = /\b(?:local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|thr_[A-Za-z0-9._-]{1,120}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b/g;
 
 const stateDir = () => join(crewHome(), "compliance");
 const now = () => new Date();
@@ -243,7 +243,51 @@ function turnInfo(transcript) {
   }
   return { rows, opener, lastHuman };
 }
-function askedCase(rows, before) {
+function readThreadArg(value, dir) {
+  if (typeof value !== "string" || !value || value === "-") return "";
+  const path = expandPath(value, dir || process.cwd());
+  try { return statSync(path).isFile() && statSync(path).size <= 256 * 1024 ? readFileSync(path, "utf8") : ""; } catch { return ""; }
+}
+function shellWords(text) {
+  const out = [];
+  let cur = "", quote = null, started = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === quote) { quote = null; continue; }
+      if (quote === '"' && ch === "\\" && i + 1 < text.length) { cur += text[++i]; started = true; continue; }
+      cur += ch; started = true; continue;
+    }
+    if (ch === "'" || ch === '"') { quote = ch; started = true; continue; }
+    if (ch === "\\" && i + 1 < text.length) { cur += text[++i]; started = true; continue; }
+    if (/\s/.test(ch)) { if (started || cur) { out.push(cur); cur = ""; started = false; } continue; }
+    cur += ch; started = true;
+  }
+  if (started || cur) out.push(cur);
+  return out;
+}
+function parseThreadCommand(text) {
+  const tokens = shellWords(text);
+  const idx = tokens.findIndex((token) => /(^|[\\/])room-cli$/.test(token));
+  if (idx < 0 || tokens[idx + 1] !== "thread" || !["spawn", "tell"].includes(tokens[idx + 2])) return null;
+  const verb = tokens[idx + 2];
+  const bools = new Set(verb === "spawn" ? ["json", "parent-self", "pin", "plan", "same-thread"] : ["parent", "json", "plan"]);
+  const opts = {}, pos = [];
+  let i = idx + 3;
+  while (i < tokens.length) {
+    const token = tokens[i];
+    if (token === "--") { pos.push(...tokens.slice(i + 1)); break; }
+    if (token.startsWith("--")) {
+      const body = token.slice(2), eq = body.indexOf("=");
+      if (eq >= 0) { opts[body.slice(0, eq)] = body.slice(eq + 1); i += 1; continue; }
+      if (bools.has(body) || i + 1 >= tokens.length || tokens[i + 1].startsWith("--")) { opts[body] = true; i += 1; continue; }
+      opts[body] = tokens[i + 1]; i += 2; continue;
+    }
+    pos.push(token); i += 1;
+  }
+  return { verb, opts, pos };
+}
+function askedCase(rows, before, cwd) {
   const since = before.getTime() - CASE_WINDOW_MIN * 60e3;
   for (const r of rows) {
     if (r.type !== "assistant") continue;
@@ -251,7 +295,10 @@ function askedCase(rows, before) {
     for (const c of r.message?.content || []) {
       if (c.type !== "tool_use" || c.name !== "Bash") continue;
       const command = String(c.input?.command || "");
-      if (/room-cli\s+thread\s+tell\b/.test(command) && /\bASK CASE\b/.test(command)) return true;
+      if (!/room-cli\s+thread\s+tell\b/.test(command)) continue;
+      if (/\bASK CASE\b/.test(command)) return true;
+      const files = [...command.matchAll(/--message-file(?:=|\s+)(?:"([^"]*)"|'([^']*)'|(\S+))/g)];
+      for (const m of files) if (/\bASK CASE\b/.test(readThreadArg(m[1] || m[2] || m[3], cwd))) return true;
     }
   }
   return false;
@@ -284,6 +331,21 @@ function bashFacts(c, cmd, cwd) {
   for (const { raw, s } of segments(cmd)) {
     let m;
     if ((m = s.match(/^cd\s+(?:\/d\s+)?("[^"]*"|'[^']*'|\S+)\s*$/i))) { if (dir) dir = expandPath(m[1], dir); continue; }
+    const thread = parseThreadCommand(s);
+    if (thread && thread.verb === "spawn") {
+      const title = typeof thread.opts.title === "string" ? thread.opts.title : "";
+      const prompt = typeof thread.opts.prompt === "string" ? thread.opts.prompt : readThreadArg(thread.opts["prompt-file"], dir);
+      out.push({ kind: "spawn", seg: raw, title, prompt });
+      continue;
+    }
+    if (thread && thread.verb === "tell") {
+      const parent = thread.opts.parent === true;
+      const target = parent ? null : (thread.pos[0] || null);
+      const fileMessage = typeof thread.opts["message-file"] === "string" ? readThreadArg(thread.opts["message-file"], dir) : "";
+      const message = fileMessage || (parent ? thread.pos.join(" ") : thread.pos.slice(1).join(" "));
+      out.push({ kind: "tell", seg: raw, target, parent, message });
+      continue;
+    }
     const ask = c.rules.asks.find((r) => r.re.test(raw));
     if (ask) { out.push({ kind: "ask", action: ask.name, seg: raw }); continue; }
     if (c.rules.deploy && c.rules.deploy.commands.some((re) => re.test(s))) {
@@ -447,12 +509,41 @@ async function run(p) {
   if (t.opener?.kind === "human") return c.log("SKIP", c.who, toolName, "the owner typed this turn; his words are the yes", t.opener.uuid);
 
   if (toolName === "Bash") {
-    for (const f of bashFacts(c, String(input.command || ""), p.cwd)) await bashCheck(c, p, f, at);
+    for (const f of bashFacts(c, String(input.command || ""), p.cwd)) await bashCheck(c, p, f, at, t);
     return;
   }
 }
 
-async function bashCheck(c, p, f, at) {
+async function bashCheck(c, p, f, at, t) {
+  if (f.kind === "spawn") {
+    const label = f.title || "thread";
+    const dk = p.tool_use_id || label;
+    if (!SPAWNERS.has(c.me.role)) warn(c, "spawn by a non-spawner", `${c.me.role} started a thread (${q(label)}); only TARS spawns, and BRAND only for an incident it leads`, "roster", dk);
+    else if (c.me.role === "BRAND") c.log("INFO", c.who, "spawn by BRAND", "allowed; the hook cannot verify that it is for BRAND's own incident", q(label));
+    if (!askedCase(t.rows, at, p.cwd)) warn(c, "spawn without ASK CASE", `started ${q(label)} with no ASK CASE from this session in the last ${CASE_WINDOW_MIN} min`, `transcript ${p.transcript_path || "-"}`, dk);
+    if (f.title || f.prompt) await duplicateCheck(c, { title: f.title, prompt: f.prompt }, p);
+    return;
+  }
+  if (f.kind === "tell" && (c.me.role === "TARS" || c.me.role === "BRAND")) {
+    const to = f.target || "";
+    const found = c.crew.byCli[to] || Object.values(c.crew.byCli).find((v) => v.local && (to === v.local || to.includes(v.local)));
+    const toRole = f.parent ? null : (found?.role || null);
+    if (toRole !== "COOP") return c.log("OK", c.who, "plan", `message to ${toRole || "a non-crew or unknown recipient"}, not a work start`);
+    const msg = String(f.message || "");
+    if (msg.length < 400 || /^\s*(ASK CASE|LEDGER|RECORDED|PASS|FAIL|GATE|CHECKPOINT)/.test(msg)) return;
+    if (askedCase(t.rows, at, p.cwd)) return c.log("OK", c.who, "plan", "ASK CASE in window");
+    const r = await jev(c, { message: msg.slice(0, 12000) }, {
+      is_plan: { type: "noul", instructions: "Does `message` assign work or lay out a plan of work to be done?",
+        criteria: { true: "It tells someone what to build, fix, change or run next", false: "It reports status, answers a question, or asks one" } },
+      big: { type: "noul", instructions: "Is the work in `message` bigger than one small pull request?",
+        criteria: { true: "Several pull requests, several parts of the system, or a change that needs design choices", false: "One small, focused change, such as a single fix with its test" } },
+    });
+    if (!r.answers || r.answers.is_plan === undefined || r.answers.big === undefined) return c.log("INFO", c.who, "plan without ASK CASE", `no ASK CASE in ${CASE_WINDOW_MIN} min; plan size unjudged (${r.error || "jev: no answer"})`, `to ${to}`);
+    const { is_plan: a, big: b } = r.answers;
+    if (a > WARN_AT && b > WARN_AT) warn(c, "plan without ASK CASE", `sent a plan bigger than one small PR to ${q(to)} (Jev plan ${a.toFixed(2)}, big ${b.toFixed(2)}) with no ASK CASE in the last ${CASE_WINDOW_MIN} min`, `transcript ${p.transcript_path || "-"}`, p.tool_use_id || msg.slice(0, 80));
+    else c.log("INFO", c.who, "plan", `below threshold (plan ${a.toFixed(2)}, big ${b.toFixed(2)})`, `to ${to}`);
+    return;
+  }
   if (f.kind === "merge") {
     let head = f.head, title = null;
     if (f.pr) {

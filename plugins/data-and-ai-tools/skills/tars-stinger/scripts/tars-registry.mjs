@@ -11,8 +11,10 @@
 //                            state folder no longer exists.
 //   unregister               remove this session's entry (no-op if absent)
 //   show                     print this session's entry as one line of JSON
-// Session id: --session <id>, else $ROOM_THREAD_ID (Cloudroom native thread id) or
-//   $CLAUDE_CODE_SESSION_ID. Use the id that matches the hook payload's session_id.
+// Session id: --session <id>, else $CLAUDE_CODE_SESSION_ID (the hook payload's
+//   session_id when present), else $ROOM_THREAD_ID (Cloudroom native thread id).
+//   Pass --session explicitly when the two env ids differ and you need the native
+//   thread id instead of the hook session id.
 //   Ids must match ^[A-Za-z0-9._-]{1,120}$.
 //
 // Registry: ${WASP_TARS_DIR:-~/.wasp-nest/tars}/active.json
@@ -58,8 +60,8 @@ function parseArgs(argv) {
 }
 
 function sessionId(flag) {
-  const sid = flag ?? process.env.ROOM_THREAD_ID ?? process.env.CLAUDE_CODE_SESSION_ID;
-  if (!sid) throw new CliError("no session id: pass --session <id> or run in a Cloudroom thread (ROOM_THREAD_ID)");
+  const sid = flag ?? process.env.CLAUDE_CODE_SESSION_ID ?? process.env.ROOM_THREAD_ID;
+  if (!sid) throw new CliError("no session id: pass --session <id>, or run with CLAUDE_CODE_SESSION_ID or ROOM_THREAD_ID");
   if (!SESSION_ID.test(sid)) throw new CliError("invalid session id (allowed: A-Z a-z 0-9 . _ -, 1 to 120 characters)");
   return sid;
 }

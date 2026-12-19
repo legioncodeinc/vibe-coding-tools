@@ -52,8 +52,27 @@ export function makeScrub(getSecret) {
 // Split on &&, ||, ;, |, a lone & (not 2>&1 or &>) and newlines. Each part keeps its raw text (with leading
 // VAR=value assignments) and a stripped form to match on. Backslashes are left alone, so C:\path survives.
 export function segments(cmd) {
-  return String(cmd)
-    .split(/&&|\|\||;|\||\r?\n|(?<![<>])&(?!>)/)
+  const text = String(cmd);
+  const parts = [];
+  let cur = "", quote = null;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      cur += ch;
+      if (ch === "\\" && quote === '"' && i + 1 < text.length) { cur += text[++i]; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"') { quote = ch; cur += ch; continue; }
+    if (ch === "\\" && i + 1 < text.length) { cur += ch + text[++i]; continue; }
+    const pair = text.slice(i, i + 2);
+    if (pair === "&&" || pair === "||") { parts.push(cur); cur = ""; i += 1; continue; }
+    if (ch === ";" || ch === "|" || ch === "\n" || ch === "\r") { parts.push(cur); cur = ""; continue; }
+    if (ch === "&" && text[i - 1] !== "<" && text[i - 1] !== ">" && text[i + 1] !== ">") { parts.push(cur); cur = ""; continue; }
+    cur += ch;
+  }
+  parts.push(cur);
+  return parts
     .map((raw) => raw.trim())
     .filter(Boolean)
     .map((raw) => ({
