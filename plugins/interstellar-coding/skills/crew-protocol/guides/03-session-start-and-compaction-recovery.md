@@ -40,7 +40,7 @@ The claim can carry the effort folder so the recovery notice names it. A role th
 node <plugin-root>/hooks/crew-hook.mjs claim <role> --session <session-id> --effort <absolute effort folder>
 ```
 
-Without it the notice says no effort folder is on record, and the role finds it in its last handoff or asks TARS. The Desktop `local_...` id is not the hook's session id; do not guess one from the other.
+Without it the notice says no effort folder is on record, and the role finds it in its last handoff or asks TARS. The native Cloudroom thread id (`thr_...`) is not always the hook's session id; do not guess one from the other.
 
 ## Limits, stated plainly
 

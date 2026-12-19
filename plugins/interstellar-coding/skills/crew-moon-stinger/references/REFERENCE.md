@@ -4,20 +4,20 @@ Role-specific facts for MOON. The roster, ownership, authority, message grammar,
 
 ## Tools
 
-Session tools exist in the Claude Code desktop app and are deferred there; load them once at start. Names follow the TARS reference tool map.
+Use native Cloudroom `room-cli thread` commands through Bash. The TARS reference lists the same command surface.
 
-| Job | Tool | Notes |
+| Job | Command | Notes |
 |---|---|---|
-| Find sessions | `mcp__ccd_session_mgmt__list_sessions` | Match against `crew/roster.md`; the roster is the source for who holds which role |
-| Read what a session did | `mcp__ccd_session_mgmt__list_events` | The source of truth for progress |
-| Message a session | `SendMessage` to a `local_...` id | One batched message per session per event |
-| Pause or terminate | `mcp__ccd_session_mgmt__stop_session` | Leaves the session idle, not closed. Only after the preservation steps |
-| Archive a session | `mcp__ccd_session_mgmt__archive_session` | Never. Owner-gated |
+| Find threads | `room-cli thread list --project "$ROOM_PROJECT_ID" --json` | Match against `crew/roster.md`; the roster is the source for who holds which role |
+| Read what a thread did | `room-cli thread log <thread-id> --limit 15 --json` | The source of truth for progress |
+| Message a thread | `room-cli thread tell <thread-id> "<message>"` or `--parent` | One batched message per thread per event; long messages use `--message-file <path>`. Replies arrive as turns |
+| Pause or terminate | `room-cli thread stop <thread-id>` | Leaves the thread idle, not archived. Only after the preservation steps |
+| Archive a thread | `room-cli thread archive <thread-id>` | Never. Owner-gated |
 | Read heartbeats, git state, write evidence | `Read`, `Grep`, `Glob`, `Bash` | `Bash` for read-only `git` in agents' worktrees and for writing into `crew/handoffs/` |
 | Write the recorder and packets | `Write`, or `Bash` append for the log | Only `crew/moon/` and `crew/handoffs/` |
 | Load the armament | `Skill` | `time-blocked-turns` |
 
-The paired Drone's tool list (`Read`, `Grep`, `Glob`, `Bash`, `Write`, `Skill`) has no session tools. Run as a subagent, MOON cannot message or stop anyone: it records and reports, and says so. Never change another session's permission mode, model or effort.
+The paired Drone runs as a subagent without native thread control. As a subagent, MOON cannot message or stop anyone: it records and reports, and says so. Never change another thread's permission mode, model or effort.
 
 ## Authority rows that apply to MOON
 

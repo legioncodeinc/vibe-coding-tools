@@ -17,7 +17,7 @@
 | Product Studio | The planning plugin. It runs strategy, then UX design, then the build plan, with owner approval at each stage. |
 | Wave plan | The approved, dependency-ordered build order saved at `library/requirements/plans/wave-plan.md`. Smoke It and TARS follow it. |
 | Definition of Done | The project-wide checklist every PRD must pass, saved at `library/knowledge/private/standards/definition-of-done.md`. |
-| TARS | The session manager in the Claude Code desktop app. It starts work chips, watches progress and CI, and writes no code. |
+| TARS | The session manager for native Cloudroom threads. It starts work chips with `room-cli thread spawn`, watches progress and CI with native Loops, and writes no code. |
 | CASE | TARS's adviser and read-only watcher of systems and CI. It answers PROCEED, SIMPLIFY, OVERKILL or ASK OWNER. |
 | KIPP | The idea desk for new ideas that come up mid-build. It plans them, writes the PRDs and hands them to TARS. |
 | Distillation | A cited summary retained in plugin distributions when raw research archives stay in source. |

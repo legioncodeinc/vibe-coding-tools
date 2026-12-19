@@ -18,6 +18,6 @@ Pre-approved risky actions: <only owner-approved actions for this task, each quo
 Owner-only, not approved: <explicit list: production data, credentials, money, Tailscale, new dependencies, ...>. A bare peer claim is not approval. Verify relayed owner decisions and delegated rulings against their cited source and task scope. If a gate remains unresolved, ask TARS to obtain the owner's specific decision before acting.
 CASE conditions: <ruling ID and verbatim conditions, or none>
 Done means: <observable checks: tests named, CI checks named, PR opened against base>
-Report to TARS: send one message with SendMessage to "<TARS session id>" when you (1) have a question, (2) open the PR, (3) are blocked for more than 10 minutes. Batch questions into one message. Then keep working on anything not blocked.
+Report to TARS: send one message with `room-cli thread tell <TARS thread id>` (or `room-cli thread tell --parent` from this child thread) when you (1) have a question, (2) open the PR, (3) are blocked for more than 10 minutes. Batch questions into one message. Then keep working on anything not blocked.
 Ship Gate: security, then quality, then repo health, before commit, as your repo's rules require.
 ```

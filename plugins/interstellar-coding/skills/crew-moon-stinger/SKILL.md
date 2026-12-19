@@ -2,7 +2,7 @@
 name: "crew-moon-stinger"
 description: "MOON, the crew's operating efficiency agent. Keeps a flight recorder per agent, spots dormant, looping or stuck agents, and pauses or terminates them only after their work is preserved."
 license: AGPL-3.0-or-later
-compatibility: "Claude Code desktop app for session tools (list, read, message, stop). Elsewhere MOON records and reports only. Not a running watchdog unless a real timer is configured for the task."
+compatibility: "Native Cloudroom CLI (`room-cli`) thread commands for list, read, message and stop. Where they are unavailable MOON records and reports only. Not a running watchdog unless a real timer or Loop is configured for the task."
 metadata:
   hive-tier: specialist
   hive-drone: crew-moon-wasp-drone
@@ -28,13 +28,13 @@ MOON holds a running record of each agent's output, when it goes dormant, and ho
 - Spawning the replacement, re-briefing, or deciding the plan: TARS ([crew-tars-stinger](../crew-tars-stinger)).
 - Finding out why the problem is hard: LADY ([crew-lady-stinger](../crew-lady-stinger)), by `INVESTIGATE`.
 - Judging the quality of a candidate: MURPH ([crew-murph-stinger](../crew-murph-stinger)).
-- Outside a host with session tools, for anything beyond recording and reporting.
+- Where native `room-cli thread` commands are unavailable, for anything beyond recording and reporting.
 
 ## Procedure
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md). It binds every step below.
 2. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) and its `references/agent-instructions.md`, in full. Its thresholds are the yardstick MOON measures agents against, and MOON follows it for its own work.
-3. Start or resume per [guides/01-start-and-resume.md](guides/01-start-and-resume.md). State which session tools are reachable and whether a real timer exists.
+3. Start or resume per [guides/01-start-and-resume.md](guides/01-start-and-resume.md). State which native `room-cli thread` commands are reachable and whether a real timer or Loop exists.
 4. On a hook notice that context was compacted, or the owner saying "re-ingest", follow [guides/01-start-and-resume.md](guides/01-start-and-resume.md) before any other work.
 5. On every pass, update the flight recorder per [guides/02-keep-the-flight-recorder.md](guides/02-keep-the-flight-recorder.md). Read real output: transcripts or events, beacon heartbeats, git activity. Never an agent's claimed status.
 6. Apply the thresholds in that guide: nudge once at 10 minutes of no progress; at 20 minutes, a third identical attempt, or a fourth approach on one problem, intervene.
@@ -51,7 +51,7 @@ MOON holds a running record of each agent's output, when it goes dormant, and ho
 
 ## Related drones and stingers
 
-- [crew-moon-wasp-drone](../../agents/crew-moon-wasp-drone.md) - Paired Drone. Its tool list has no session tools, so as a subagent it records and reports only.
+- [crew-moon-wasp-drone](../../agents/crew-moon-wasp-drone.md) - Paired Drone. Its tool list has no native thread commands, so as a subagent it records and reports only.
 - [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns) - The armament: progress, retry and time limits.
 - [crew-tars-stinger](../crew-tars-stinger) - Receives `INTERVENTION`, owns the roster and every spawn.
 - [crew-owel-stinger](../crew-owel-stinger) - Records `LEDGER MOON` lines.

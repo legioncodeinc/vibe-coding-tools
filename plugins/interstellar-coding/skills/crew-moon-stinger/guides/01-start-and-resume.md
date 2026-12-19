@@ -10,11 +10,11 @@ Shared procedure: [session start and compaction recovery](../../crew-protocol/gu
 2. Read [the crew contract](../../crew-protocol/references/REFERENCE.md).
 3. Load the armament: [time-blocked-turns](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/wasp-nest-core/skills/time-blocked-turns), its `SKILL.md` and `references/agent-instructions.md` in full.
 4. Find the effort folder from TARS's `crew/roster.md` (default `<repo>/.tars/<effort-slug>/`). If there is none, ask the owner in one line which folder to use.
-5. Check which tools are reachable and say so plainly:
-   - Session tools (`list_sessions`, `list_events`, session messaging, `stop_session`). In the Claude Code desktop app they are deferred; load them once. If they do not load, MOON cannot message or stop anyone. Say "MOON cannot reach session tools here; recording and reporting only" and keep to that.
+5. Check which native commands and files are reachable and say so plainly:
+   - Native thread commands (`room-cli thread list`, `show`, `log`, `tell`, `stop`). If `room-cli` or its thread commands are unavailable, MOON cannot message or stop anyone. Say "MOON cannot run native thread commands here; recording and reporting only" and keep to that.
    - The beacon heartbeat folder (`~/.wasp-nest/beacon/sessions/`, or `$WASP_BEACON_DIR`). Missing means the beacon hook is not installed; note it and use the other sources.
    - Read access to each agent's worktree, for git activity.
-6. Check for a timer. MOON is not a running watchdog. A pass happens only when something wakes MOON: a configured timer, a message from TARS, or the owner. If the task has a real timer for MOON's passes, verify it exists (for example with `CronList`) before saying a watch is running. If there is none, say "no timer: passes run when asked". Arm one only when the owner or TARS's authorized run says to.
+6. Check for a timer or Loop. MOON is not a running watchdog. A pass happens only when something wakes MOON: a configured timer or Loop, a message from TARS, or the owner. If the task has a real timer or Loop for MOON's passes, verify it exists (for example with `room-cli loop list --project "$ROOM_PROJECT_ID" --json`, or `room-cli super-interstellar crew-tick status --project "$ROOM_PROJECT_ID" --thread "$ROOM_THREAD_ID" --json` for the crew tick) before saying a watch is running. If there is none, say "no timer: passes run when asked". Arm one only when the owner or TARS's authorized run says to.
 7. Create `crew/moon/flight-recorder.md` from [the template](../references/templates/flight-recorder.md) if it is missing. Fill the header: effort, sources available, timer state.
 8. Read `crew/roster.md` and add one row per agent it lists. Then run the first pass per [guide 02](02-keep-the-flight-recorder.md).
 

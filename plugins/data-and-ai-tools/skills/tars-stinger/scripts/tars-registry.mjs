@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // TARS session registry CLI. TARS runs this via Bash so the compaction hook
-// (src/hooks/tars-compaction.mjs, Claude Code Core plugin or home) knows which session is TARS
-// and where its state folder lives. This is a CLI, not a hook: it prints one
-// line and exits nonzero with a message on any error.
+// (src/hooks/tars-compaction.mjs, foundation-bound Core plugin hook) knows which thread/session
+// is TARS and where its state folder lives. This is a CLI, not a hook: it prints
+// one line and exits nonzero with a message on any error.
 //
 // Usage: node tars-registry.mjs <register <state-folder> | unregister | show> [--session <id>]
 //   register <state-folder>  record this session as TARS for <state-folder>
@@ -11,8 +11,8 @@
 //                            state folder no longer exists.
 //   unregister               remove this session's entry (no-op if absent)
 //   show                     print this session's entry as one line of JSON
-// Session id: --session <id>, else $CLAUDE_CODE_SESSION_ID (Claude Code exports
-//   it to Bash; it equals the hook payload's session_id). Neither is an error.
+// Session id: --session <id>, else $ROOM_THREAD_ID (Cloudroom native thread id) or
+//   $CLAUDE_CODE_SESSION_ID. Use the id that matches the hook payload's session_id.
 //   Ids must match ^[A-Za-z0-9._-]{1,120}$.
 //
 // Registry: ${WASP_TARS_DIR:-~/.wasp-nest/tars}/active.json
@@ -58,8 +58,8 @@ function parseArgs(argv) {
 }
 
 function sessionId(flag) {
-  const sid = flag ?? process.env.CLAUDE_CODE_SESSION_ID;
-  if (!sid) throw new CliError("no session id: pass --session <id> or run inside Claude Code (CLAUDE_CODE_SESSION_ID)");
+  const sid = flag ?? process.env.ROOM_THREAD_ID ?? process.env.CLAUDE_CODE_SESSION_ID;
+  if (!sid) throw new CliError("no session id: pass --session <id> or run in a Cloudroom thread (ROOM_THREAD_ID)");
   if (!SESSION_ID.test(sid)) throw new CliError("invalid session id (allowed: A-Z a-z 0-9 . _ -, 1 to 120 characters)");
   return sid;
 }

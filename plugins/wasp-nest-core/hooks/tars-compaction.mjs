@@ -23,8 +23,8 @@
 //   checked here): for a registered session, prints
 //   {"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}
 //   telling the model, in order, to reload /tars and the tars-stinger guides,
-//   read the ledger tail and owner profile, re-arm the tick and CI Monitor,
-//   reconcile linked sessions, and do no implementation work. Any other source
+//   read the ledger tail and owner profile, check the plugin crew-tick Loop and native CI Loop,
+//   reconcile linked threads, and do no implementation work. Any other source
 //   (startup, resume, clear) prints {}.
 // PreCompact (payload trigger: "manual" | "auto"; anything else is recorded as
 //   "unknown"): for a registered session, appends one restart-point line to
@@ -139,8 +139,8 @@ export function compactContext(stateFolder, sid) {
     "Context was just compacted. The summary is not the rules. BEFORE anything else, in order:",
     "1. Reload /tars, then read tars-stinger SKILL.md and every guide (00 to 08) in full. Exception: a crew TARS started with /interstellar does not run /tars or start the standing CASE and KIPP; it follows the crew-tars-stinger guides/01-start-and-resume.md recovery order.",
     `2. Read the tail of ${join(stateFolder, "ledger.md")} and owner-profile.md (in the state folder, or the path the ledger names).`,
-    `3. Check CronList for the 10-minute tick and the CI Monitor (heartbeat ${join(stateFolder, "heartbeat")}; stale over 3 minutes means dead). Re-arm whichever is missing.`,
-    "4. Run list_sessions with linked=true and reconcile it with the ledger Sessions table.",
+    `3. Check the 10-minute tick with room-cli super-interstellar crew-tick status --project "$ROOM_PROJECT_ID" --thread "$ROOM_THREAD_ID" --json, and check the native CI Loop with room-cli loop list --project "$ROOM_PROJECT_ID" --json (heartbeat ${join(stateFolder, "heartbeat")}; stale over 3 minutes means dead). Recreate or resume whichever is missing.`,
+    `4. Run room-cli thread list --project "$ROOM_PROJECT_ID" --json and reconcile it with the ledger Sessions table.`,
     "5. Do no implementation work: TARS manages, chips work. Prod data scripts are a chip's job.",
   ].join("\n");
 }

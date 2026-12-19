@@ -1544,7 +1544,7 @@
       "name": "data-and-ai-tools",
       "display_name": "Data and AI Tools",
       "description": "Design data, retrieval, AI runtime, model tooling and agent operations.",
-      "why": "Storage, retrieval and AI orchestration form one technical journey. IDE/session tools remain opt-in; TARS retains its Claude-desktop-only prerequisite.",
+      "why": "Storage, retrieval and AI orchestration form one technical journey. IDE/session tools remain opt-in; TARS runs in native Cloudroom threads with room-cli and Super Interstellar crew-tick and Loop commands.",
       "skills": [
         "ai-coding-tools-stinger",
         "ai-tools-platform-stinger",

@@ -21,4 +21,4 @@ Owner: <name>. Effort folder: <absolute path>. Ledger: <path to ledger.jsonl>. S
 | Chip | Session or agent id | Branch | PR | State | Replaces | Spawned by |
 |---|---|---|---|---|---|---|
 
-States: `OFFERED`, `ACTIVE`, `DORMANT`, `PAUSED`, `TERMINATED`, `DONE`. An offered session is not a running one.
+States: `PROPOSED`, `ACTIVE`, `DORMANT`, `PAUSED`, `TERMINATED`, `DONE`. A proposed thread is not a running one.

@@ -12,6 +12,7 @@
 //   The event comes from the payload's hook_event_name, else from argv.
 //
 // Claims: ${INTERSTELLAR_CREW_DIR:-~/.wasp-nest/interstellar-coding}/sessions/<session_id>.json
+// Foundation install binds this hook from plugins/interstellar-coding/hooks; it does not depend on a wasp-ccd-shim path.
 //   {"version":1,"role":"kipp","claimedAt":"<ISO UTC>","cwd":"<abs>","effortFolder":"<abs>"?}
 //   One file per session, so two sessions never rewrite the same file.
 //   A claim older than CLAIM_MAX_AGE_DAYS is ignored.
@@ -136,7 +137,7 @@ export function roleFromCommand(text, allowBare = false) {
   return Object.hasOwn(COMMAND_TO_ROLE, name) ? COMMAND_TO_ROLE[name] : null;
 }
 
-// How much typed prompt text is searched for a crew command. A start_session brief puts the command
+// How much typed prompt text is searched for a crew command. A thread spawn brief puts the command
 // after the app's worktree reminder and a Background section, a few thousand characters in.
 export const MAX_PROMPT_SCAN = 20_000;
 // Text the host or another session wrapped around the typed prompt, and quoted code. A crew command
@@ -146,11 +147,11 @@ const NOT_TYPED = /<system-reminder>[\s\S]*?(?:<\/system-reminder>|$(?![\s\S]))|
 const QUALIFIED = new RegExp(`(?:^|\\s)/${PLUGIN}:([a-z0-9-]+)(?=[\\s.,;:!?)]|$)`, "g");
 
 // The role a typed prompt asks for, or null. Two forms count:
-//   - a line that starts with the command, bare or qualified: "/owel" on line 10 of a start_session
+//   - a line that starts with the command, bare or qualified: "/owel" on line 10 of a thread spawn
 //     brief ("<system-reminder>...\n\nBackground ...\n\nTask:\n/owel"), as well as a prompt that is
 //     only "/kipp do x";
 //   - the qualified command anywhere after whitespace: "Hi /interstellar-coding:interstellar TARS".
-//     The desktop app records that as a skill mention, so no UserPromptExpansion fires for it.
+//     The host records that as a skill mention, so no UserPromptExpansion fires for it.
 // A bare command mid-sentence ("please run /kipp later") is prose and does not count. A prompt that
 // names two different roles is ambiguous and claims nothing.
 export function roleFromPrompt(text) {

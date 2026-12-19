@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Interstellar Coding crew compliance hook. Never blocks, delays or stops a tool call or a session.
 //
-//   node crew-compliance.mjs gate    async PostToolUse (Bash, SendMessage, start_session). Returns at once;
+//   node crew-compliance.mjs gate    async PostToolUse (Bash). Returns at once;
 //                                    for a crew session it hands the payload to a detached "check" child.
 //   node crew-compliance.mjs inject  sync UserPromptSubmit and PreToolUse. Hands a waiting warning to its
 //                                    session once, as additionalContext. Otherwise prints nothing.
@@ -248,7 +248,11 @@ function askedCase(rows, before) {
   for (const r of rows) {
     if (r.type !== "assistant") continue;
     const t = Date.parse(r.timestamp); if (!(t >= since && t <= before.getTime())) continue;
-    for (const c of r.message?.content || []) if (c.type === "tool_use" && c.name === "SendMessage" && /^\s*ASK CASE/m.test(c.input?.message || "")) return true;
+    for (const c of r.message?.content || []) {
+      if (c.type !== "tool_use" || c.name !== "Bash") continue;
+      const command = String(c.input?.command || "");
+      if (/room-cli\s+thread\s+tell\b/.test(command) && /\bASK CASE\b/.test(command)) return true;
+    }
   }
   return false;
 }
@@ -445,36 +449,6 @@ async function run(p) {
   if (toolName === "Bash") {
     for (const f of bashFacts(c, String(input.command || ""), p.cwd)) await bashCheck(c, p, f, at);
     return;
-  }
-  if (toolName === "mcp__ccd_session__start_session") {
-    const starts = input.initiation === "user_asked" || !!input.proposal_id;
-    if (!starts) return c.log("OK", c.who, "start_session", `${input.initiation} card, not a spawn`);
-    const label = input.title || input.proposal_id;
-    const dk = p.tool_use_id || label;
-    if (!SPAWNERS.has(c.me.role)) warn(c, "spawn by a non-spawner", `${c.me.role} started a session (${q(label)}); only TARS spawns, and BRAND only for an incident it leads`, "roster", dk);
-    else if (c.me.role === "BRAND") c.log("INFO", c.who, "spawn by BRAND", "allowed; the hook cannot verify that it is for BRAND's own incident", q(label));
-    if (!askedCase(t.rows, at)) warn(c, "spawn without ASK CASE", `started ${q(label)} with no ASK CASE from this session in the last ${CASE_WINDOW_MIN} min`, `transcript ${p.transcript_path || "-"}`, dk);
-    if (input.title || input.prompt) await duplicateCheck(c, input, p);
-    return;
-  }
-  // Plan check only on messages that start work: TARS or BRAND to a COOP.
-  if (toolName === "SendMessage" && (c.me.role === "TARS" || c.me.role === "BRAND")) {
-    const to = String(input.to || "");
-    const toRole = Object.values(c.crew.byCli).find((v) => v.local && to.includes(v.local))?.role || c.crew.byCli[to]?.role || null;
-    if (toRole !== "COOP") return c.log("OK", c.who, "plan", `message to ${toRole || "a non-crew or unknown recipient"}, not a work start`);
-    const msg = String(input.message || "");
-    if (msg.length < 400 || /^\s*(ASK CASE|LEDGER|RECORDED|PASS|FAIL|GATE|CHECKPOINT)/.test(msg)) return;
-    if (askedCase(t.rows, at)) return c.log("OK", c.who, "plan", "ASK CASE in window");
-    const r = await jev(c, { message: msg.slice(0, 12000) }, {
-      is_plan: { type: "noul", instructions: "Does `message` assign work or lay out a plan of work to be done?",
-        criteria: { true: "It tells someone what to build, fix, change or run next", false: "It reports status, answers a question, or asks one" } },
-      big: { type: "noul", instructions: "Is the work in `message` bigger than one small pull request?",
-        criteria: { true: "Several pull requests, several parts of the system, or a change that needs design choices", false: "One small, focused change, such as a single fix with its test" } },
-    });
-    if (!r.answers || r.answers.is_plan === undefined || r.answers.big === undefined) return c.log("INFO", c.who, "plan without ASK CASE", `no ASK CASE in ${CASE_WINDOW_MIN} min; plan size unjudged (${r.error || "jev: no answer"})`, `to ${to}`);
-    const { is_plan: a, big: b } = r.answers;
-    if (a > WARN_AT && b > WARN_AT) warn(c, "plan without ASK CASE", `sent a plan bigger than one small PR to ${q(to)} (Jev plan ${a.toFixed(2)}, big ${b.toFixed(2)}) with no ASK CASE in the last ${CASE_WINDOW_MIN} min`, `transcript ${p.transcript_path || "-"}`, p.tool_use_id || msg.slice(0, 80));
-    else c.log("INFO", c.who, "plan", `below threshold (plan ${a.toFixed(2)}, big ${b.toFixed(2)})`, `to ${to}`);
   }
 }
 

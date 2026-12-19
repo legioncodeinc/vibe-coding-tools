@@ -97,7 +97,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Bash|SendMessage|mcp__ccd_session__start_session",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",

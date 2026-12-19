@@ -18,7 +18,7 @@ Roster, ownership and authority are in [the crew contract](../../crew-protocol/r
 
 These are the only CASE and KIPP in a crew effort. The standing pair that `tars-stinger` guide 01 step 6 would start from `case-brief.md` and `kipp-brief.md` is replaced by them and is never started alongside.
 
-Record each role on `crew/roster.md` as `OFFERED`, then as `ACTIVE` once its session id is verified in the live session list. An offered chip is not a running session. If a role is not up within ten minutes, record the block, keep dependent work waiting, and let independent authorized work proceed.
+Record each role on `crew/roster.md` as `ACTIVE` once its thread id is verified in the live thread list. If the task does not yet authorize a spawn, record it as `PROPOSED` and ask the owner in one line. If a role is not up within ten minutes, record the block, keep dependent work waiting, and let independent authorized work proceed.
 
 ## Every brief starts with the role command
 
@@ -26,7 +26,7 @@ Write each brief from [the crew member brief](../references/templates/crew-membe
 
 ## Who spawns
 
-TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. Every other session, chip and replacement agent is spawned by TARS, and a role that needs one asks TARS in a message. When BRAND reports a fix chip it spawned, confirm the roster row and route the chip's `GATE` to MURPH and its merge to RANGER as usual. Check the live session list before each spawn so no work is duplicated. Model and effort are inherited or taken from the owner profile; never change another session's settings.
+TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. Every other thread, chip and replacement agent is spawned by TARS, and a role that needs one asks TARS with `room-cli thread tell` or `--parent`. Spawn with `room-cli thread spawn --parent-self --project "$ROOM_PROJECT_ID" --prompt-file <brief> --title <title>`; leave `--provider`, `--model` and `--reasoning-level` unset where the Super Interstellar `message.dispatch` routing overlay decides, and pass them only when the owner or task pins them (or when `--machine cloud` requires them). When BRAND reports a fix chip it spawned, confirm the roster row and route the chip's `GATE` to MURPH and its merge to RANGER as usual. Check `room-cli thread list --project "$ROOM_PROJECT_ID" --json` before each spawn so no work is duplicated. Never change another thread's settings.
 
 ## Routing
 
@@ -59,14 +59,14 @@ MOON pauses or terminates only after its preservation steps; it never spawns. TA
 
 `crew/roster.md` is TARS's file. Update it on every spawn, link, pause, stop, replacement and resume. Add rows and state changes; do not delete a role's history. TARS has no `Edit` or `Write` tool as the main thread, so write the roster with shell redirection inside the effort folder only.
 
-## Fallback when chip tools are missing
+## Fallback when native thread spawn is unavailable
 
-Outside the Claude Code desktop app the chip and session tools do not load. Then:
+Where the native Cloudroom `room-cli thread` commands are unavailable, the crew cannot run as separate threads. Then:
 
 - Run each crew member as a top-level subagent with the `Agent` tool, using the role's Drone (`crew-<role>-wasp-drone`).
 - Subagents cannot spawn subagents. There are no nested spawns, so in this mode TARS spawns everything, BRAND's fix chips included: a BRAND subagent returns the fix-chip brief and TARS starts it.
-- A crew member's message is its final report, or a `SendMessage` to the named agent.
-- Say this to the owner truthfully in one line: the crew is running as subagents of one session, not as separate desktop sessions; the owner cannot talk to each role directly; and any tick or CI watch is self-tracked unless a scheduler was actually configured and verified.
+- A crew member's message is its final report; the orchestrating session relays it with `room-cli thread tell` when threads are available.
+- Say this to the owner truthfully in one line: the crew is running as subagents of one session, not as separate Cloudroom threads; the owner cannot talk to each role directly; and any tick or CI watch is self-tracked unless a real Loop or timer was actually configured and verified.
 
 ## Limits
 

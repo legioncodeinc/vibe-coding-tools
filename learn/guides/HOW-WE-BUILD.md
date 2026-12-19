@@ -212,7 +212,7 @@ explorer "$HOME\github"
 | **GitHub account** | Stores your code online and runs CI |
 | **GitHub CLI (`gh`)** | Lets the AI open pull requests and check CI. Run `gh auth login` once to sign in yourself. |
 | **GitKraken** | A visual way to see branches, worktrees, and history |
-| **Claude Code desktop app** | Where TARS, CASE, and KIPP run |
+| **Native Cloudroom CLI (`room-cli`)** | Where TARS, CASE, and KIPP run as Cloudroom threads |
 | **The Wasp Nest** | The Drones, Stingers, and commands in this guide. See [Getting Started](GETTING-STARTED.md). |
 | **Your project's language tools** | For example Node.js or Python, depending on the project |
 
@@ -256,7 +256,7 @@ gitGraph
 2. Make a new branch from that fresh `main`.
 3. Do the work on the branch, never on `main`.
 
-**Where worktrees go:** the Claude Code desktop app keeps its worktrees inside the project, in `.claude/worktrees/`. You do not need to make them by hand. Just do not move or rename them.
+**Where worktrees go:** Cloudroom keeps managed worktrees under its own environment folders. You do not need to make them by hand. Just do not move or rename them.
 
 **Done when:** the repo exists inside `~/github/`, you can see it in GitKraken, and you are on a new branch, not on `main`.
 
@@ -416,7 +416,7 @@ Product Studio plans. It does not write PRDs, contracts, or code. It hands those
 
 ## Step 4: Turn on TARS, then meet CASE and KIPP
 
-**What you do:** In the Claude Code desktop app, run `/tars` (in plugin mode, `/data-and-ai-tools:tars`) or say "be TARS." TARS only works in the desktop app. If it cannot find the tools it needs, it says so and stops.
+**What you do:** In a Cloudroom thread, run `/tars` (in plugin mode, `/data-and-ai-tools:tars`) or say "be TARS." TARS uses native `room-cli thread` commands and Super Interstellar crew-tick and Loop commands. If it cannot find those commands, it says so and stops.
 
 If you want a larger team, the Interstellar Coding plugin's `/interstellar` runs TARS with a full crew of roles, including RANGER for releases and BRAND for incidents. Run `/interstellar-coding:doctor` once on your computer first. Use `/tars` or `/interstellar` for a piece of work, not both.
 
@@ -750,7 +750,7 @@ These are lessons learned the hard way. None of them are required, but each one 
 - [ ] `~/github/` created
 - [ ] `~/github` is not inside a cloud-synced folder
 - [ ] GitKraken's default folder points at `~/github`
-- [ ] Git, GitHub CLI, GitKraken, and Claude Code desktop installed
+- [ ] Git, GitHub CLI, GitKraken, and Cloudroom desktop app with native `room-cli` installed
 - [ ] Signed in to GitHub (`gh auth login`) yourself
 - [ ] The Wasp Nest installed
 
@@ -787,7 +787,7 @@ These are lessons learned the hard way. None of them are required, but each one 
 | Problem | What to try |
 | --- | --- |
 | A session seems stuck | Ask TARS for that session's status. TARS nudges after one quiet check and restarts it after two. |
-| TARS says it needs the desktop app | TARS only runs in the Claude Code desktop app. Open the project there. |
+| TARS says it needs native thread commands | TARS runs in a Cloudroom thread with `room-cli thread` commands and the Super Interstellar plugin available. Open the thread there. |
 | The AI keeps retrying the same fix | It should stop after 2 tries of the same thing. Ask for its six-part report and the exact error. |
 | Two pieces of work do not fit together | Look for a missing or Draft contract. Write or accept the CTR before building more. |
 | A new idea shows up mid-build | Tell KIPP. Do not add it to a PRD that is already being built. |

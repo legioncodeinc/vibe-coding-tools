@@ -496,7 +496,7 @@ export function alerts(state) {
   if (f.noProgress20) out.push({ key: `stall20@${stall}`, text: "Cadence: 20 minutes without real progress (no file change, check, or commit). Stop, preserve work, report." });
   else if (f.noProgress10) out.push({ key: `stall10@${stall}`, text: "Cadence: 10 minutes without real progress. Notify the owner in one line." });
   for (const t of state.tars) {
-    if (t.pollerStale) out.push({ key: `poller@${t.effort}`, text: `TARS: CI poller heartbeat for effort "${t.effort}" is ${span(t.heartbeatAgeMs)} old (over 3m). If this session is the TARS manager, re-arm the Monitor; any other session leaves it to TARS.` });
+    if (t.pollerStale) out.push({ key: `poller@${t.effort}`, text: `TARS: CI poller heartbeat for effort "${t.effort}" is ${span(t.heartbeatAgeMs)} old (over 3m). If this session is the TARS manager, check and recreate TARS\'s native CI Loop; any other session leaves it to TARS.` });
   }
   return out;
 }
@@ -510,7 +510,7 @@ function sessionBriefing(state, statePath) {
   if (state.tars.length) {
     lines.push(`TARS efforts in this repo: ${state.tars.map((t) =>
       `${t.effort} (ledger ${t.ledger ? "yes" : "no"}, poller heartbeat ${t.heartbeatAgeMs === null ? "none" : span(t.heartbeatAgeMs) + " old"})`).join("; ")}.`);
-    lines.push("TARS can read every managed session's heartbeat from the sessions/ folder as a second progress source next to list_events.");
+    lines.push("TARS can read every managed thread's heartbeat from the sessions/ folder as a second progress source next to room-cli thread log.");
   }
   return lines.join("\n");
 }

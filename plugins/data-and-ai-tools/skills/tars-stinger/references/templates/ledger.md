@@ -6,15 +6,15 @@ Owner: <name>. TARS session: <title and id>. Started: <UTC>. State folder: <path
 
 | What | Id | Armed (UTC) | Notes |
 |---|---|---|---|
-| 10-minute tick (CronCreate) | | | expires 7 days after creation |
-| CI poller (Monitor) | | | re-arm every 30 minutes or on stale heartbeat |
-| CASE | | | separate Desktop helper; temporary fallback limitations recorded |
-| KIPP | | | separate Desktop idea factory and PRD writer |
-| Session registry (`tars-registry.mjs`) | | | register again after any `/clear`; unregister at close-out |
+| 10-minute tick (Super Interstellar crew-tick) | loopId: | | plugin-owned Loop; prompt file not stored; clean up on close-out |
+| CI poller (native room-cli Loop, every 1m) | loopId: | | one-pass ci-poll.sh; pause/delete on close-out |
+| CASE | | | separate Cloudroom helper thread; temporary fallback limitations recorded |
+| KIPP | | | separate Cloudroom helper thread; idea factory and PRD writer |
+| Session registry (`tars-registry.mjs`) | | | register again after any new thread id; unregister at close-out |
 
 ## Sessions
 
-| Chip title | task_id | Session id | Scope | PR | State | Last real progress (UTC) |
+| Chip title | thread_id | Hook session id | Scope | PR | State | Last real progress (UTC) |
 |---|---|---|---|---|---|---|
 
 ## Registries

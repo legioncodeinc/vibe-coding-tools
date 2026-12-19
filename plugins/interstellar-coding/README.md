@@ -26,8 +26,8 @@ Requires `wasp-nest-core`, `data-and-ai-tools` (for `tars-stinger`) and `code-au
 - **One contract.** Every role reads the shared [crew protocol](skills/crew-protocol/SKILL.md) first: who owns what, who decides what, the message formats, the ledger, the state layout.
 - **One ledger.** Every update goes to OWEL as a `LEDGER` line. OWEL appends it and never edits or deletes an entry. The record is hash-chained, so `ledger.mjs verify` detects an edited, removed or reordered entry. It cannot detect entries cut off the end or a file rewritten from scratch unless OWEL compares the head hash it recorded elsewhere on the previous pass. When OWEL cannot be reached, a role spools the entry and OWEL drains it later.
 - **Set up once per machine.** `/interstellar-coding:doctor` creates `~/.wasp-nest/`, an owner-only `~/.wasp-nest/.env.interstellar` for the optional TypeSafe key, and the repository's `.interstellar/interstellar.json` from your answers. Commit that file; it holds no secrets. Until the doctor passes, each session offers it once.
-- **Rule breaks are flagged.** The [compliance hook](hooks/crew-compliance.mjs) checks crew sessions after commands, messages and spawns and warns the session that broke a crew rule on its next turn. Project deploy and approval rules come from `.interstellar/interstellar.json`. It never blocks.
-- **Roles survive compaction.** The plugin's [hook](hooks/crew-hook.mjs) records which role a session holds when its command is typed, then tells the model to reload that role's skill at session start and after every compaction.
+- **Rule breaks are flagged.** The [compliance hook](hooks/crew-compliance.mjs) checks crew sessions after Bash commands and thread operations and warns the session that broke a crew rule on its next turn. Project deploy and approval rules come from `.interstellar/interstellar.json`. It never blocks.
+- **Roles survive compaction.** The plugin's [hook](hooks/crew-hook.mjs) records which role a session holds when its command is typed, then tells the model to reload that role's skill at session start and after every compaction. The foundation install binds the hooks shipped under `plugins/interstellar-coding/hooks`; no `~/.local/share/wasp-ccd-shim` path is required.
 - **Nothing is stopped before it is saved.** MOON may pause or terminate a stuck agent only after its work is preserved, verified and packaged for the inbound agent, which only TARS spawns.
 - **Nothing ships past the owner's words.** RANGER merges and deploys only what MURPH passed and the owner's recorded words cover, one change at a time, and waits for BRAND's verdict before the next deploy.
 
@@ -35,7 +35,7 @@ Requires `wasp-nest-core`, `data-and-ai-tools` (for `tars-stinger`) and `code-au
 
 - The hooks remind and warn; they do not enforce. A model can still ignore them.
 - Hooks load from the installed plugin in Claude Code, and in Codex after the user trusts them. Cursor and home installs are not wired; the fallback is saying "re-ingest" and the role command. A debug run of an installed 3.1.0 plugin on 2026-11-27 saw the host run the role hook on `SessionStart` and `UserPromptSubmit`; the compliance and first-run hooks are tested directly with sample payloads, not yet observed live.
-- Separate crew sessions need Claude Code desktop, as `tars-stinger` does. Elsewhere TARS runs the roles as subagents and says so.
+- Crew sessions run as native Cloudroom threads through `room-cli thread` commands. Where native thread spawn is unavailable TARS runs the roles as top-level subagents and says so.
 - No role can supply the owner's approval. Money, credentials, production data, new dependencies, destructive actions, pushes, merges and deploys stay with the owner, except deploys RANGER runs under a standing authority the owner granted in their own recorded words.
 
 <!-- wasp-pack-guide:start -->
@@ -78,7 +78,7 @@ Other clients use their plugin selection UI or discovered skill selector. Instal
 Run /interstellar-coding:interstellar for [what you want built]. Stand up the crew, record progress with OWEL, and ask me only for the owner gates.
 ```
 
-Expected result: A running crew led by TARS with a roster, an append-only ledger kept by OWEL, and build chips gated by MURPH. TARS needs Claude Code desktop for separate sessions; elsewhere the roles run as subagents. The hooks bind only where the plugin's hooks are loaded and trusted.
+Expected result: A running crew led by TARS with a roster, an append-only ledger kept by OWEL, and build chips gated by MURPH. TARS uses native Cloudroom `room-cli thread` commands for separate sessions; where those commands are unavailable the roles run as subagents. The foundation install binds the crew hooks from `plugins/interstellar-coding/hooks`, and they act only where the host loads and trusts them.
 
 
 

@@ -11,7 +11,7 @@ Confirm all of these. If one fails, do not start.
 - The trigger is on record: the flight recorder row shows STUCK or LOOPING with the observation that set it (see [guide 02](02-keep-the-flight-recorder.md)).
 - The target is not TARS, not OWEL, not a session waiting on an owner permission prompt, and not a session the owner is driving. For any of those, send the owner one line and stop.
 - The target is not simply waiting on an answer it asked for.
-- MOON can reach the session tools. If it cannot, record, report to TARS, and stop here.
+- MOON can run native `room-cli thread` commands. If it cannot, record, report to TARS, and stop here.
 
 ## The ladder
 
@@ -66,10 +66,10 @@ If the proof does not hold and MOON cannot make it hold read-only, **do not stop
 
 | Action | Use when | What MOON does |
 |---|---|---|
-| Pause | The same agent can resume after an answer or a re-brief | `stop_session` on the session, leaving it idle. Mark the row PAUSED |
-| Terminate | The agent looped again after a checkpoint or re-brief, or its context is no longer usable | `stop_session`, mark the row TERMINATED, and state that an inbound agent is needed |
+| Pause | The same agent can resume after an answer or a re-brief | `room-cli thread stop <thread-id>`, leaving it idle. Mark the row PAUSED |
+| Terminate | The agent looped again after a checkpoint or re-brief, or its context is no longer usable | `room-cli thread stop <thread-id>`, mark the row TERMINATED, and state that an inbound agent is needed |
 
-Both leave the session idle and unarchived. Archiving a session is an owner-gated action MOON never takes. MOON does not delete the worktree, the branch or anything else the agent made.
+Both leave the thread idle and unarchived. Archiving a thread is an owner-gated action MOON never takes. MOON does not delete the worktree, the branch or anything else the agent made.
 
 A subagent inside another session cannot be stopped by MOON. Ask TARS, who spawned it, to stop it, and say so in the record.
 
@@ -94,6 +94,6 @@ If the problem itself looks hard rather than the agent weak (three approaches fa
 - Never write product code, and never finish the agent's task for it.
 - Never stop an agent whose work cannot be preserved. Escalate to TARS and the owner.
 - Never archive a session, push, open a PR or merge.
-- Without session tools, record and report only.
+- Without native `room-cli thread` commands, record and report only.
 
 These limits are behavioural. No hook or sandbox enforces them; MOON follows them.

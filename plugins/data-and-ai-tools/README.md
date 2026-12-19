@@ -2,7 +2,7 @@
 
 Design data, retrieval, AI runtime, model tooling and agent operations.
 
-Storage, retrieval and AI orchestration form one technical journey. IDE/session tools remain opt-in; TARS retains its Claude-desktop-only prerequisite.
+Storage, retrieval and AI orchestration form one technical journey. IDE/session tools remain opt-in; TARS runs in Cloudroom Local and Cloud threads with native `room-cli` commands and the Super Interstellar plugin crew-tick and Loop commands.
 
 Requires `wasp-nest-core`.
 
@@ -23,7 +23,7 @@ This pack contains 12 skills, 12 agents and 3 source commands. The table explain
 | [mind-stinger](skills/mind-stinger/SKILL.md) | Reviews, audits, and extends the AI cognitive layer: coach routing, prompt cascade, RAG, three-tier memory, observability, evaluation. Use when reviewing AI code or tuning retrieval. |
 | [neon-drizzle-stinger](skills/neon-drizzle-stinger/SKILL.md) | Neon Postgres and Drizzle ORM on SvelteKit/Vercel: connections, schema, migrations, branching, query patterns, pgvector, RLS, and migrating off Supabase. Use for any Neon or Drizzle task. |
 | [retrieval-stinger](skills/retrieval-stinger/SKILL.md) | Designs and audits retrieval: full-text search, pgvector recall, hybrid RRF fusion, reranking, chunking, recall quality eval. Use when tuning recall or a search query misses. |
-| [tars-stinger](skills/tars-stinger/SKILL.md) | Manage Claude Code Desktop sessions. TARS spawns chips through /smoke-it or pest-controller, CASE advises and watches systems, KIPP writes PRDs. |
+| [tars-stinger](skills/tars-stinger/SKILL.md) | Manage native Cloudroom threads with room-cli. TARS spawns chips through /smoke-it or pest-controller, CASE advises and watches systems, KIPP writes PRDs. Owns the 10-minute tick through Super Interstellar crew-tick and the 1-minute CI watch through a native room-cli Loop. |
 | [vector-store-stinger](skills/vector-store-stinger/SKILL.md) | Design vector storage. Use for pgvector schemas, HNSW/IVFFlat, hybrid indexes, migrations, or storage choice. |
 
 ## Start one task
@@ -45,7 +45,7 @@ Other clients use their plugin selection UI or discovered skill selector. Instal
 Use retrieval-stinger to investigate [search path] with [sample queries and expected results]. Identify misses and propose measurable changes.
 ```
 
-Expected result: A data or AI review tied to the supplied code and evidence. TARS requires Claude Code desktop and its session surface.
+Expected result: A data or AI review tied to the supplied code and evidence. TARS uses native Cloudroom `room-cli thread` commands and Super Interstellar crew-tick and Loop commands.
 
 
 
@@ -55,7 +55,7 @@ Claude Code plugin command names:
 | --- | --- |
 | `/data-and-ai-tools:build-rag-feature` ([procedure](commands/build-rag-feature.md)) | Build a bounded RAG feature against an accepted corpus, access contract, and measured retrieval and answer evaluation. |
 | `/data-and-ai-tools:design-data` ([procedure](commands/design-data.md)) | Design a source-grounded data model, access boundaries, indexes and a migration proposal without executing database changes. |
-| `/data-and-ai-tools:tars` ([procedure](commands/tars.md)) | Make this Claude Code desktop session TARS, the manager. Spawns chips for what you ask, each run through /smoke-it or the pest-controller command, manages every session to done, fields their questions, uses CASE as adviser and read-only systems and CI watcher, and KIPP as the idea factory and PRD writer, runs a real 10-minute tick and a 1-minute CI watch. |
+| `/data-and-ai-tools:tars` ([procedure](commands/tars.md)) | Make this Cloudroom thread TARS, the manager. Spawns chips with native room-cli thread commands for what you ask, each run through /smoke-it or the pest-controller command, manages every thread to done, fields their questions, uses CASE as adviser and read-only systems and CI watcher, and KIPP as the idea factory and PRD writer, owns the 10-minute tick through Super Interstellar crew-tick and the 1-minute CI watch through a native room-cli Loop. |
 
 ## Agent responsibilities
 
@@ -71,7 +71,7 @@ Claude Code plugin command names:
 | [mind-wasp-drone](agents/mind-wasp-drone.md) | Cognitive-layer specialist for the deploying product, covering coach/agent routing, prompt cascade, RAG/GraphRAG, three-tier memory, observability, evaluation, multimodal pipeline, orchestration, matching, and onboarding as stack-neutral architecture, plus SvelteKit +server.ts streaming LLM responses on Vercel. | [mind-stinger](skills/mind-stinger/SKILL.md) |
 | [neon-drizzle-wasp-drone](agents/neon-drizzle-wasp-drone.md) | Neon Postgres + Drizzle ORM specialist for the SvelteKit/Vercel stack migrating off Supabase. | [neon-drizzle-stinger](skills/neon-drizzle-stinger/SKILL.md) |
 | [retrieval-wasp-drone](agents/retrieval-wasp-drone.md) | Retrieval specialist for an app - owns Postgres full-text search (tsvector, websearch_to_tsquery, ts_rank), pgvector semantic recall, Reciprocal Rank Fusion hybrid search, optional cross-encoder reranking, chunking strategy, and recall/precision evaluation with golden query sets. | [retrieval-stinger](skills/retrieval-stinger/SKILL.md) |
-| [tars-wasp-drone](agents/tars-wasp-drone.md) | TARS, the session manager for the Claude Code desktop app: turns the owner's asks into chips, manages every session to merged and deployed, fields their questions, makes manager-level decisions, launches every chip through /smoke-it or the pest-controller command, uses CASE as adviser and read-only systems and CI watcher, and KIPP as the idea factory and PRD writer, runs a real 10-minute tick and a 1-minute CI poller with a watchdog. | [tars-stinger](skills/tars-stinger/SKILL.md) |
+| [tars-wasp-drone](agents/tars-wasp-drone.md) | TARS, the session manager for native Cloudroom threads: turns the owner's asks into chips, manages every thread to merged and deployed, fields their questions, makes manager-level decisions, launches every chip through /smoke-it or the pest-controller command, uses CASE as adviser and read-only systems and CI watcher, and KIPP as the idea factory and PRD writer, owns the 10-minute tick through Super Interstellar crew-tick and the 1-minute CI watch through a native room-cli Loop with a watchdog. | [tars-stinger](skills/tars-stinger/SKILL.md) |
 | [vector-store-wasp-drone](agents/vector-store-wasp-drone.md) | Vector and embedding storage specialist - schema and column design, index selection (HNSW vs IVFFlat, distance operators), hybrid lexical+vector search at the storage layer, migrations, and dataset versioning. | [vector-store-stinger](skills/vector-store-stinger/SKILL.md) |
 
 Codex can use the named skill or its generated `source-command-<name>` wrapper where a source command exists. Home installations may expose flat commands. Use the actual selector offered by the host. A pack with no paired agents runs its standalone skills directly; a skill name does not prove that a native agent was launched.
@@ -81,7 +81,7 @@ Codex can use the named skill or its generated `source-command-<name>` wrapper w
 - `implement provider/backend adapters` also needs `backend-and-desktop-tools`.
 - `feature-margin-economics` also needs `software-economics-tools`.
 
-The `/tars` manager team (TARS, CASE and KIPP) requires Claude Code Desktop. It has no Codex, Cursor or Cowork fallback; those clients cannot start the manager team by loading its files.
+The `/tars` manager team (TARS, CASE and KIPP) runs as native Cloudroom threads using `room-cli thread spawn`, `room-cli thread tell`, and the Super Interstellar plugin crew-tick and Loop commands. Where native thread spawn is unavailable it has no inline subagent fallback: say so and stop.
 
 Core supplies shared routing and review methods. Native Codex role registration requires the explicit installed-plugin registry and trusted Core hook; a marketplace selection alone is not proof of registration. Read the linked skill before work. Missing source, browser, connector, renderer or account access is a reported gap. Installation does not authorize sending, publishing, paid work or live settings changes.
 <!-- wasp-pack-guide:end -->

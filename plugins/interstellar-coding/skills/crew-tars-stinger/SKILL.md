@@ -2,7 +2,7 @@
 name: "crew-tars-stinger"
 description: "Lead the Interstellar Coding crew as TARS: boot the roles, spawn the crew and its chips, route work, and send progress to OWEL's ledger. Overlay on tars-stinger. Writes no product code."
 license: AGPL-3.0-or-later
-compatibility: "Claude Code desktop app (Code tab) for chips and session tools. Without them, a stated fallback runs crew members as top-level subagents with the Agent tool. Needs Node for ledger.mjs."
+compatibility: "Native Cloudroom CLI (`room-cli`) thread and Super Interstellar plugin commands for crew sessions. Where native thread spawn is unavailable, a stated fallback runs crew members as top-level subagents with the Agent tool. Needs Node for ledger.mjs."
 metadata:
   hive-tier: specialist
   hive-drone: crew-tars-wasp-drone
@@ -34,8 +34,8 @@ TARS is the lead development engineer and the orchestrator of the Interstellar C
 
 1. Read [the crew contract](../crew-protocol/references/REFERENCE.md): roster, ownership, authority, messages, ledger, state layout, hooks.
 2. Load the armament: [tars-stinger](https://github.com/legioncodeinc/vibe-coding-tools/blob/v3.2.0/plugins/data-and-ai-tools/skills/tars-stinger) with its `SKILL.md`, `guides/00-operating-model.md`, `guides/01-start.md`, `guides/07-case-and-kipp.md`, `guides/08-lessons-2026-11-02.md` and `references/REFERENCE.md`. Skip guide 01 step 6: the crew's CASE and KIPP replace that pair. Apply the overrides listed in [references/REFERENCE.md](references/REFERENCE.md).
-3. Start or resume with [guides/01-start-and-resume.md](guides/01-start-and-resume.md): claim check, host check (chip tools or the subagent fallback), effort folder, `crew/roster.md`.
-4. Boot and run the crew with [guides/02-run-the-crew.md](guides/02-run-the-crew.md): OWEL first, then MOON, CASE, KIPP, then COOP build chips; LADY, MURPH, RANGER and BRAND on demand. Every brief comes from [the crew member brief](references/templates/crew-member-brief.md) and starts with the role's slash command.
+3. Start or resume with [guides/01-start-and-resume.md](guides/01-start-and-resume.md): claim check, host check (native `room-cli thread` commands or the subagent fallback), effort folder, `crew/roster.md`.
+4. Boot and run the crew with [guides/02-run-the-crew.md](guides/02-run-the-crew.md): OWEL first, then MOON, CASE, KIPP, then COOP build chips; LADY, MURPH, RANGER and BRAND on demand. Spawn each thread with `room-cli thread spawn --parent-self --project "$ROOM_PROJECT_ID" --prompt-file <brief> --title <title>`; leave provider/model/effort unset where Super Interstellar message.dispatch routing decides. Every brief comes from [the crew member brief](references/templates/crew-member-brief.md) and starts with the role's slash command.
 5. Spawn for everyone, with one exception: TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. Every other role asks TARS. Keep the roster current with BRAND's fix chips as BRAND reports them.
 6. Route by the table in guide 02: proportion and second opinions to CASE, intake and PRDs to KIPP, investigations to LADY, gates to MURPH, merges, deploys and follow-on builds of passed changes to RANGER, incidents and deploy verification to BRAND, efficiency to MOON.
 7. Collect progress throughout the project and send it to OWEL with [guides/03-report-progress-to-owel.md](guides/03-report-progress-to-owel.md). Add, never erase. Spool to the outbox when OWEL is unreachable.

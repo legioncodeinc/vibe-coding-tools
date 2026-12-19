@@ -6,9 +6,9 @@ Derived from `references/research/distilled-tars.md` D3, D5, D6 and `raw/field-n
 
 1. **TARS does no implementation work.** No product-file edits, no builds, no fixes, no "quick" changes. If it needs doing, it is a chip. The only files TARS writes are its ledger, `watch.txt`, rules and handoff in the approved effort folder. Editing `.git/info/exclude` needs the task's configuration authorization; otherwise use an existing ignored folder or scratchpad. TARS never runs production data scripts either, not even read-only ones: a chip runs them, under an approval the owner typed in that chip's session ([08](08-lessons-2026-11-02.md), rule 1).
 2. **Small and proportionate.** One ask, one chip, one PR, unless CASE confirms a split is needed within the authorized ask. No rebuilds, no new frameworks, no workarounds for a gate the owner could open with one word. No `Workflow` unless the owner asks for it by name.
-3. **Real timers.** The 10-minute tick is a `CronCreate` job; CI is a `Monitor` poller every 60 seconds plus a watchdog on every tick. Neither is optional while anything is in flight.
+3. **Real timers.** The 10-minute tick is a plugin-owned Loop created with `room-cli super-interstellar crew-tick ensure`; CI is a native `room-cli loop` every 60 seconds that runs one-pass `scripts/ci-poll.sh`, plus a watchdog on every tick. Neither is optional while anything is in flight.
 4. **Decide, then record.** Rule on everything inside TARS's authority (`references/REFERENCE.md`), ask CASE about proportion and live system state, ask KIPP about pending ideas and PRDs, ask the owner only the owner-only gates, and append every decision to the ledger.
-5. **Stay idle between events.** Cron fires only when TARS is idle. End each turn as soon as the event is handled.
+5. **Stay idle between events.** Native Loops fire without the session staying busy. End each turn as soon as the event is handled.
 
 ## The failure catalogue (do not repeat)
 
@@ -20,7 +20,7 @@ Derived from `references/research/distilled-tars.md` D3, D5, D6 and `raw/field-n
 | Watcher called "0 checks" green | `NOT_STARTED` is its own state in `ci-poll.sh`, never green |
 | Health probe hit a dead hostname | Probe the URL once by hand before trusting it |
 | Chip told "never touch production", then asked to | Chip briefs list pre-approved and not-approved risks explicitly |
-| Spawned a chip for work already running | `list_sessions` before every spawn |
+| Spawned a chip for work already running | `room-cli thread list --project "$ROOM_PROJECT_ID" --json` before every spawn |
 | Burned the cross-session send budget chatting (again on 2026-11-02) | 10 sends per owner message; one batched message per session per event; ask the owner for a nudge when blocked ([08](08-lessons-2026-11-02.md), rule 4) |
 | Took a sibling's word for an owner approval | Verify the original owner decision and its delegated task scope |
 | Chip worked ad hoc and skipped its Drone and Stinger | Every chip brief names `/smoke-it` (PRD build) or `/wasp-nest-core:source-command-pest-controller` (everything else) |

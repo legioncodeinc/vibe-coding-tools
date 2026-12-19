@@ -28,7 +28,7 @@ Install the owning plugin and its prerequisites before choosing an optional work
 | `code-audit-tools` | `/code-audit-tools:audit-my-code` | Source and app audits, evidence and remediation planning. |
 | `documentation-tools` | `/documentation-tools:library-packets` | Source-grounded audience documents and exports. |
 | `documentation-tools` | `/documentation-tools:kb-refresh` | Repository knowledge refresh; full discovery also needs Code Audit. |
-| `data-and-ai-tools` | `/data-and-ai-tools:tars` | TARS manages sessions with CASE as adviser and read-only systems and CI watcher, and KIPP as idea factory and PRD writer. Claude Code Desktop only. |
+| `data-and-ai-tools` | `/data-and-ai-tools:tars` | TARS manages native Cloudroom threads with `room-cli`, CASE as adviser and read-only systems and CI watcher, and KIPP as idea factory and PRD writer. Uses Super Interstellar crew-tick and native room-cli Loop commands. |
 | `browser-and-app-testing-tools` | `/browser-and-app-testing-tools:webapp-capture` | Scoped live-app capture and visual inventory. |
 | `app-primer-zero` | `/app-primer-zero:app-primer-zero` | App preparation and dependency-ordered handoff before implementation. |
 | `product-studio` | `/product-studio:plan-product` | Strategy, UX design and the build plan (PRD map, wave plan, Definition of Done), approved stage by stage before PRDs are written. |
@@ -70,4 +70,4 @@ A useful command names its trigger, desired outcome, inputs, sequence, owner of 
 
 Claude Code exposes the plugin's native slash commands. Codex uses generated `source-command-*` Stinger wrappers for the same workflows; other harnesses have their own support. [Harness capabilities](../reference/HARNESS-CAPABILITIES.md) is the place to check the real surface. When no command UI exists, ask for the workflow by name and point at its Stinger or readable command file.
 
-The `/tars` manager team (TARS, CASE and KIPP) requires Claude Code Desktop. An installed TARS skill or command wrapper in another client does not provide those session tools.
+The `/tars` manager team (TARS, CASE and KIPP) runs as native Cloudroom threads using `room-cli thread` commands. Where native thread spawn is unavailable, an installed TARS skill or command wrapper does not provide those commands.

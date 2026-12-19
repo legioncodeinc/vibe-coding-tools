@@ -7,7 +7,7 @@ The flight recorder is one file, `crew/moon/flight-recorder.md` in the effort fo
 | Column | What goes in it |
 |---|---|
 | Role or chip | The crew role (COOP, LADY, KIPP and so on) or the chip title |
-| Session or agent id | The `local_...` session id or the subagent name, from `crew/roster.md` |
+| Session or agent id | The Cloudroom thread id (`thr_...`) or the subagent name, from `crew/roster.md` |
 | Last real output | What the agent last produced that counts as progress, in a few words, with its source |
 | Last output (UTC) | When that happened |
 | Dormant since | The UTC time progress stopped, or blank while ACTIVE |
@@ -25,11 +25,11 @@ Use what the agent did, never what it says it did. An agent's "almost done" is n
 
 | Source | How to read it | What it proves |
 |---|---|---|
-| Transcript or events | `list_events` for the session; for a subagent, the output it has actually written | Tool calls made, checks run and their results, errors repeated |
+| Transcript or events | `room-cli thread log <thread-id> --limit 15 --json` (or `room-cli thread show <thread-id> --json`) for the thread; for a subagent, the output it has actually written | Tool calls made, checks run and their results, errors repeated |
 | Beacon heartbeat | `~/.wasp-nest/beacon/sessions/claude-<cli-session-id>.json` (read only): `lastEventAt`, `lastProgressAt`, counts, flags | That events occurred and when. Its progress signals are not proof the task succeeded |
 | Git activity | In the agent's worktree, read only: `git --no-optional-locks status --porcelain`, `git log -1 --format=%cI`, `git diff --stat` | Files changed, commits made, and when |
 
-The desktop `local_...` id is not the heartbeat's session id. Resolve it the way the TARS reference describes (the app's session file, then worktree and branch match). Unresolved is a valid answer; write it down and rely on the other two sources.
+The native thread id (`thr_...`) is not always the heartbeat's session id. Resolve the hook session id the way the TARS reference describes (the hook payload or session claim, then worktree and branch match). Unresolved is a valid answer; write it down and rely on the other two sources.
 
 Progress, as the armament defines it: a file changed, a check ran, a result was produced, a necessary question was sent, or a finding changed the next action. Reading with no consequence, narration and status messages do not count.
 

@@ -24,7 +24,7 @@ You are <ROLE> on the Interstellar Coding crew for the effort `<effort-slug>`. L
 - **MURPH:** <session id or agent name, or "ask TARS when a gate is needed">
 - **Effort folder:** <absolute path>
 - **Roster:** <effort folder>/crew/roster.md (read only for you)
-- **Mode:** <separate desktop session | subagent of the TARS session>
+- **Mode:** <separate Cloudroom thread | subagent of the TARS session>
 
 TARS spawns; BRAND may spawn COOP fix chips for an incident it leads, nothing else. If you need a session or agent, ask TARS.
 

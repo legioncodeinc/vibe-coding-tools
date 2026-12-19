@@ -19,4 +19,4 @@ Profile/rules/ledger: <local paths> | Current repo/ref/SHA: <verified values>
 
 ## Watchers and restoration
 
-<Record timer/Monitor IDs and stop state, and the session registry entry (`tars-registry.mjs show`) or that it was unregistered. A restarted TARS registers its own new session id. On restart verify live tools/session/model settings and recreate lost watchers only under current authority. Restore CASE first, KIPP next, then managed work. Neither helper is automatically archived.>
+<Record the plugin crew-tick loopId and live state, the native CI Loop id and stop state, and the session registry entry (`tars-registry.mjs show`) or that it was unregistered. A restarted TARS registers its own new thread id. On restart verify native commands, thread state and model settings, then recreate lost watchers only under current authority. Restore CASE first, KIPP next, then managed work. Neither helper is automatically archived.>
